@@ -1,0 +1,432 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Creative journal · Orbit Atelier</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#153d37;font:16px/1.55 system-ui}main{margin:auto;max-width:1170px;padding:22px 4% 60px}button,input,textarea,select,a{font:inherit;color:inherit;max-width:100%}button,select,input,a{border:1px solid #b5c9bd;border-radius:12px;background:#fff;padding:10px 14px;cursor:pointer;text-decoration:none}button:hover,a:hover{border-color:#275746;background:#e3f3df}button:disabled{opacity:.42;cursor:default}button[aria-pressed=true],.go{background:#18483e;color:white;border-color:#18483e}.go:hover{background:#315d50}.row,header{display:flex;gap:9px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;margin-bottom:18px}header b{letter-spacing:-.6px;font-size:1.14rem}.hero{display:flex;align-items:center;justify-content:space-between;padding:30px 4%;background:#183f37;color:white;border-radius:24px;position:relative;overflow:hidden}.hero p{color:#e1efe6;max-width:470px}.hero svg{width:35%;max-height:220px;flex-shrink:0}h1,h2,h3{font:normal 2.1rem/1.1 Georgia;margin:12px 0;letter-spacing:-.03em}h1{font-size:clamp(2.7rem,5.2vw,4.7rem)}h3{font-size:1.55rem}small{color:#497267;letter-spacing:1.6px;font-size:.8rem;text-transform:uppercase;font-weight:700}.hero small{color:#f3cf8e}p{margin:8px 0 14px}#prefs{margin:22px 0;display:flex;flex-wrap:wrap;gap:15px;align-items:center}label,summary{font-weight:600}select{appearance:none;padding-right:36px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='12'%3E%3Cpath d='M2 2L9 9L16 2' stroke='%23164b40' fill='none'/%3E%3C/svg%3E") no-repeat right 10px center}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px}article,details{border-radius:20px;padding:22px;background:white;border:1px solid #d4dfd4;min-width:0}#stages{margin:15px 0}#stages button{flex:1;padding:9px 6px;font-size:.94rem}.sample{background:#f5efe2;border-radius:15px;padding:18px;margin:18px 0;white-space:pre-wrap;overflow-wrap:anywhere;font:1.14rem/1.55 Georgia}#tip,.band{background:#e6f2ea;padding:13px;border-radius:12px}#draft{width:100%;border:1px solid #bbcdc2;border-radius:12px;resize:vertical;padding:14px;background:repeating-linear-gradient(#fffdf7,#fffdf7 31px,#e1e5dc 32px);line-height:32px}#draft.code{font:16px/32px monospace}#studio canvas{width:100%;height:auto;touch-action:none;display:block;border:1px solid #b3c9bf;border-radius:12px;margin:12px 0;background:white}#tools input[type=color]{width:52px;height:43px;padding:4px}input[type=range]{width:105px;padding:0}li{padding:3px 0 5px 4px}ol{padding-left:22px}#review label{display:block;font-weight:400;margin:10px 0}input[type=checkbox]{accent-color:#18483e;width:19px;height:19px;vertical-align:middle}summary{cursor:pointer}#privacy,#msg,#feedback,#kit{font-size:.92rem;color:#486359}#msg{font-weight:bold;min-height:24px}#feedback{margin-top:10px}#kit{margin:15px 0}details{margin-top:18px}.row label{min-width:0;max-width:100%}#restore{display:block;width:100%;min-width:0;max-width:100%;padding:8px}body.large{font-size:19px}body.large #draft{font-size:19px}progress{accent-color:#21644a;max-width:125px}#list button{margin:4px}#status{margin-left:auto}#stages span{display:block}#veil{color:#974630}#voice{margin:5px 0}footer{margin-top:20px}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d58e35}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.hero svg{width:25%}.hero{padding:23px}#status{margin-left:0}article{padding:17px}#prefs label{width:100%;display:grid;gap:5px}}@media(max-width:530px){.hero svg{display:none}main{padding:15px 3%}h1{font-size:2.6rem}.row button{padding:10px}#stages button{font-size:.89rem;padding:9px 2px}}
+#workarea{margin:12px 0;min-width:0}#tools{display:grid;gap:10px}#tools[hidden],#workarea[hidden],[hidden]{display:none!important}
+#tools .row{gap:6px}#tools button,#tools select,#exportRow button{font-size:.9rem;padding:8px 11px;border-radius:10px}#tools select{padding-right:30px}
+#artHead{justify-content:space-between}#pens button{display:grid;justify-items:center;gap:4px;flex:1;min-width:82px}
+#pens svg{width:54px;height:17px;overflow:visible}
+#swatches button{width:27px;height:27px;border-radius:50%;border:1px solid #0003;padding:0}
+#swatches button.active{outline:2px solid #155849;outline-offset:2px}
+#tools input[type=color]{width:38px;height:35px}#tools .knobs{justify-content:space-between}#tools label{display:flex;align-items:center;gap:4px;font-size:.9rem;flex-wrap:wrap}#tools input[type=range]{accent-color:#17645a;width:88px}
+#imageSettings{background:#edf5ed;border-radius:12px;padding:8px}#imageSettings .knobs{margin-top:8px}
+#tools p,#workarea .hint{margin:0;font-size:.9rem;color:#496754}#imageMsg:empty{display:none}
+#studio #board{background:repeating-conic-gradient(#e8ebe9 0 25%,white 0 50%) 0 0/24px 24px;cursor:crosshair}
+#studio #board.move{cursor:move}#frames{margin-top:10px}
+#workarea.big{position:fixed;z-index:15;inset:0;background:#f6f8f5;padding:18px;display:grid;grid-template-columns:315px minmax(0,1fr);gap:16px;overflow:auto;margin:0;align-content:start}
+#workarea.big #tools{grid-row:1/5;align-content:start}#workarea.big #board{max-height:79vh;width:100%;height:auto;max-width:130vh;margin:auto;align-self:center}
+#exportRow{margin:8px 0}#illustrate{margin-bottom:10px}body.focus{overflow:hidden}#board{aspect-ratio:760/460}
+@media(max-width:760px){#workarea.big{display:block;padding:12px}#workarea.big #board{margin:12px auto}#pens button{min-width:74px}#tools input[type=range]{width:85px}}
+body{background:#efece1;color:#193a33}
+header b{font:24px Georgia}
+.hero{background:linear-gradient(90deg,#102423f7,#152721c7 45%,#0e191a0d),url('./room-1.webp') 65% 54%/cover;min-height:310px}
+.hero svg{display:none}
+.hero h1{max-width:11ch;line-height:1;letter-spacing:-.05em}
+.hero p{max-width:38ch;color:#fff7e6}
+article,#prefs{background:#fffdf6;border:1px solid #dbd4bd;border-radius:21px}
+#prefs{padding:18px}#tools{padding:14px;background:#f4f1e6;border-radius:16px}
+button,.go,a{border-radius:18px}#studio canvas{box-shadow:0 8px 26px #35291310}
+@media(max-width:600px){.hero{background-position:58% center}.hero h1{font-size:43px}.hero p{text-shadow:0 1px 3px #111}#prefs{padding:12px}#tools{padding:8px}}
+</style></head><body><main>
+<header><b>◯ &nbsp; Orbit Atelier</b><div class="row"><button id="size">Larger text</button><a id="home" href="./">Orbit Home</a></div></header>
+<div class="hero"><div><small>Journal &nbsp; / &nbsp; Creative courses</small><h1>A page of your own</h1><p>Start with a small example. Change one detail. Make something only you could have made.</p></div>
+<svg viewBox="0 0 360 215" aria-hidden="true"><circle fill="#edac70" cx="178" cy="99" r="93"/><g transform="rotate(-7 180 120)"><path fill="#97baa1" d="M27 48Q118 23 180 56Q245 23 333 48V189Q250 168 180 201Q98 168 27 189Z"/><path fill="#fff6e1" d="M34 39Q104 18 180 48Q254 18 326 39V179Q255 158 180 189Q107 158 34 179Z"/><path stroke="#baab88" d="M180 48V189"/><path fill="none" stroke="#699080" stroke-width="4" stroke-linecap="round" d="M55 64Q98 50 155 68M55 84Q105 71 151 85M55 104Q97 90 155 106M55 124Q85 112 122 118"/><circle cx="238" cy="82" r="22" fill="#e69758"/><path fill="#568977" d="M194 150L233 98L251 124L278 77L314 143Q258 131 194 150Z"/><path fill="#19473e" d="M198 151Q251 102 315 139V158Q252 145 198 160Z"/></g><g transform="rotate(34 300 110)"><path fill="#ffc85e" d="M290 16H310V162L300 189L290 162Z"/><path fill="#303632" d="M295 176H305L300 189Z"/><path fill="#ef8b75" d="M290 14H310V36H290Z"/></g></svg></div>
+<div id="prefs"><label>Learning style <select id="level"></select></label><label>Course <select id="course"></select></label><div id="status"><progress id="meter" value="0" max="36"></progress> <span id="total"></span></div></div>
+<p id="privacy">Age ranges are suggestions. Pick any style. No birthday, login or upload required. Use fictional names and examples. Under 13? Practise with a trusted adult.</p>
+<div class="grid"><article><small id="badge"></small><h2 id="title"></h2>
+<div class="row" id="stages"></div>
+<p id="tip"></p><small>Example</small><div class="sample" id="example"></div><div id="demo"></div><h3 id="task"></h3><ol id="steps"></ol>
+<p id="why"></p><button id="voice">Read lesson aloud</button><p id="vmsg" role="status"></p></article>
+<article id="studio"><small>Practice desk</small><h2 id="desk"></h2><p id="prompt"></p>
+<button id="illustrate" hidden>Add a drawing or photo</button>
+<div id="workarea">
+<div id="tools">
+<div class="row" id="artHead"><small>Art desk</small><button id="expand">Expand desk</button></div>
+<div class="row" id="pens"></div>
+<div id="swatches" class="row"><input type="color" aria-label="Custom ink colour" id="ink" value="#18483e"></div>
+<div class="row knobs"><label>Size <input id="width" type="range" min="1" max="64" value="6"><output id="sizeVal">6</output></label><label>Opacity <input id="opacity" type="range" min="5" max="100" step="5" value="100"><output id="alphaVal">100%</output></label></div>
+<div class="row" id="artOptions"><select id="paper" aria-label="Background"><option>White</option><option>Warm paper</option><option>Ruled</option><option>Grid</option><option>Dot grid</option><option>Blackboard</option><option>Sunset</option><option>Sky</option><option>Custom colour</option><option>Transparent</option></select><input id="paperColor" type="color" value="#fff2d0" aria-label="Custom background colour" hidden><button id="addPhoto">Add device image</button><input type="file" hidden accept="image/jpeg,image/png,image/webp" id="imageFile"></div>
+<div id="imageSettings" hidden><div class="row"><button id="movePhoto" aria-pressed="false">Move image</button><button id="fitPhoto">Fit</button><button id="fillPhoto">Fill</button><button id="rotatePhoto">Rotate</button><button id="hidePhoto">Hide</button><button id="deletePhoto">Remove</button></div><div class="row knobs"><label>Scale <input type="range" id="zoom" min="10" max="400"></label><label>Image opacity <input type="range" id="fade" min="0" max="100"></label></div></div>
+<div class="row"><button id="erase" aria-pressed="false">Eraser</button><button id="undo">Undo</button><button id="redo">Redo</button><button id="clear">Clear ink</button></div>
+<p id="brushTip"></p><p id="imageMsg" role="status"></p>
+</div>
+<div id="frames" class="row"><button id="prev">Previous</button><b id="counter"></b><button id="next">Next frame</button><button id="clone">Duplicate</button><button id="blank">Blank frame</button><button id="remove">Delete frame</button><label>FPS <select id="fps"><option>2</option><option selected>4</option><option>8</option><option>12</option></select></label><button id="play" class="go">Play</button></div>
+<canvas id="board" width="760" height="460" aria-label="Practice drawing area"></canvas><div id="exportRow"><div class="row"><button id="saveImage">Save PNG</button><button id="inkPNG">Save ink PNG</button></div><p class="hint">Images stay on this device. Saved notebooks include hidden images too. Remove a photo before sharing if you want to keep it private.</p></div></div>
+<label id="writeLabel" for="draft"></label><textarea id="draft" rows="7" maxlength="12000" spellcheck="true"></textarea>
+<div class="row"><button id="run" class="go">Run drawing code</button><button id="loadExample">Try example</button><button id="reviewBtn">Check my work</button></div>
+<p id="feedback" role="status"></p><h3>Review your work</h3><div id="review"></div><button id="finish" class="go">Complete lesson</button>
+<div id="msg" role="status"></div><div id="kit" class="row"><button id="saveText">Save text</button><button id="send" hidden>Append to my journal</button></div>
+</article></div>
+<details open><summary>My course notebook</summary><p>Work stays in this open page. Save your notebook before closing or refreshing. Open the saved file here to continue, including your sketches and animation frames. Anyone with that file can read it.</p>
+<div class="row"><button id="saveAll" class="go">Save notebook</button><label>Open notebook <input id="restore" type="file" accept=".json"></label></div><p id="storeMsg" role="status"></p><div id="list"></div></details>
+<footer>Practice only. Emails are never sent. The coding activity runs only the drawing instructions shown in the lesson.</footer>
+</main><script>
+const $=id=>document.getElementById(id)
+const levels=[
+['6–9 · Play together','5–10 min','Work with a grown-up. Say the idea first. One word, one mark or one small picture is enough.'],
+['10–12 · Discover','10–15 min','Make a rough version, then ask a partner what they noticed first. Change one detail.'],
+['13–17 · Find your voice','15–20 min','Try two versions for different audiences. Notice what changes when you change the mood.'],
+['18+ · Everyday projects','20–30 min','Choose a clear purpose and audience. Make a usable first draft and remove anything that distracts.'],
+['55+ · Stories and skills','At your pace','Choose a familiar object or an imagined memory. Pause between steps. Use larger text or listen to the example if helpful.']]
+const courses=[]
+function add(name,mode,title,example,why,steps,practice,project,checks,briefs){courses.push({name,mode,title,example,why,steps,practice,project,checks,briefs})}
+
+add('Letters & handwriting','draw','Build a letter from simple strokes','A a     B b     C c\nA has two sloping legs and a bridge. The small a has a round body and a short stem.','Letters are easier to repeat when their parts start and stop at the same height.','Choose a letter from the alphabet below.|Follow its large shape once, then try beside it.|Compare height, curves and the gaps inside.','Write the capital and small form. Circle your favourite attempt.','Design a title using your letter as the first character.','The shape is readable.|The strokes meet where I intended.|I tried a second version.','Draw the first letter of a pretend pet’s name.|Write the first letter of three animals.|Design a band’s initials in two styles.|Make a heading for a notebook.|Letter the title of a favourite song.')
+add('Personal letters','text','Write to one person','Dear Noor,\nThank you for saving me the window seat. I saw the river turn pink at sunset. Next time the window is yours.\nWith love,\nA friend','The window seat is evidence of kindness. A concrete detail makes gratitude feel personal.','Choose a fictional reader and greet them.|Name one thing they did and how it felt.|Close with a wish or promise and sign off.','Change the occasion. Keep the greeting, detail and closing.','Write a thank-you letter, then turn it into an invitation.','My reader is clear.|I included a specific moment.|The ending fits the relationship.','Thank a toy for a pretend adventure.|Invite a cousin to a reading picnic.|Write to a future version of yourself.|Thank a mentor for a useful lesson.|Pass a family tradition to a younger reader.')
+add('Formal letters','text','Make a respectful request','12 March\nTo the Librarian\nSubject: Request for a weekend reading table\nDear Librarian,\nOur reading club meets on Saturdays. Could we reserve one table from 10 to 11 am on 20 March? We will return the chairs afterwards.\nYours sincerely,\nClub coordinator','A role, a reason and a specific request give the reader enough information to make a decision.','Write the date, recipient role and subject.|Give one reason and a precise request.|Add a polite close and a fictional role.','Replace the recipient and change the request to suit their authority.','Prepare a complete request, then shorten it without losing the date or action.','The subject names the request.|The person can make this decision.|The action and date are specific.','Ask a pretend teacher for story time.|Request a book corner at school.|Ask a principal for debate practice space.|Write an application for a workshop place.|Ask a community centre for a garden bench.')
+add('Email writing','text','Help a busy reader reply','Subject: Choose a rehearsal time by Friday\nHello team,\nCould you choose Tuesday or Thursday at 4 pm? Please reply by Friday so I can book the room.\nThanks,\nMira','The subject forecasts the action. Two choices make it easy to answer.','Start with Subject: and a useful title.|Greet the reader, then put your question first.|Add a deadline if needed and sign off.','Rewrite the example in a warmer tone for a different audience.','Create a first message and a short follow-up for a delayed reply.','The subject is informative.|There is one obvious next action.|I removed private information.','Ask a pretend friend to choose a game.|Invite a club to a science activity.|Ask for feedback on an imaginary project.|Send a fictional client a progress update.|Organize a neighbourhood reading hour.')
+add('Poetry & spoken word','text','Make the reader hear an image','Rain taps the tin.\nA cup waits by the door.\nI pour the sky in.','The first line creates sound. The last line changes the meaning of a simple cup. Rhyme is optional.','Pick an object and a sound.|Give the object an action or a feeling.|Pause at each line break and read it aloud.','Write three lines without using the word that names your emotion.','Make two endings. Read both aloud and keep the one that changes the picture.','There is a sensory detail.|The line breaks shape the rhythm.|I chose a final image.','Make a rhyme about a sleepy moon.|Let a pencil describe its day.|Write a spoken verse about belonging.|Capture a city morning in five lines.|Turn a remembered sound into a poem.')
+add('Storytelling','text','Give a character a choice','Mina wanted the last mango. Her brother held out two plates. She cut it unevenly, paused, and slid him the larger slice.','A choice reveals character. The pause lets the reader notice the decision.','Name a character and a want.|Put one obstacle in the way.|End with a choice that changes something.','Retell the example from the other person’s point of view.','Create a beginning, turning point and ending. Remove one sentence and check the story still works.','A character wants something.|A difficulty gets in the way.|A decision has a consequence.','A rabbit finds a lost bell.|Two friends have one kite.|A musician must choose between two stages.|A commuter has a second chance to be kind.|A familiar shop opens for the last time.')
+add('Scenes & dialogue','text','Show tension through action','INT. KITCHEN — DAWN\nA key turns in the lock. Dev hides a second cup.\nMAYA: Up early?\nDEV: The kettle woke me.\nThe kettle is unplugged.','The unplugged kettle contradicts the dialogue. A visible clue lets the viewer discover the tension.','State the place and time.|Write one action a camera could see.|Give two speakers different intentions and end on a clue.','Replace the dialogue but keep the clue. What changes?','Write a scene that can be performed in one minute. Read it in two voices.','The setting is visible.|Each speaker has a reason to talk.|An action changes what the words mean.','Two puppets find a tiny footprint.|A lunch box makes a strange noise.|A classmate hides a surprise.|Two colleagues disagree politely.|Two neighbours hear a familiar melody.')
+add('Reflective journal','text','Separate what happened from what it meant','I opened a blank notebook after dinner. I thought I had nothing to say. I drew the rim of my cup and a sentence followed. Tomorrow I will start with a line.','The observation, interpretation and next step each do a different job. You can always write about an invented day.','Describe one ordinary moment.|Say what you noticed or wondered.|Choose one tiny next step.','Retell the moment using what you heard instead of what you saw.','Write a short entry and add one question for tomorrow.','I named an event.|I distinguished a thought from a fact.|My next step is small.','Draw or name one good colour today.|Write about something new you tried.|Describe a fictional day without a phone.|Notice a habit you want to change.|Record the story of an everyday object.')
+add('Sketching','draw','See the large shapes first','A mug begins with a wide oval. Drop two side lines, curve the base, then add the handle as a pair of arcs.','The oval fixes the viewing angle. The handle makes more sense once the main body is in proportion.','Block out the biggest shape with a thin line.|Compare height to width before adding details.|Darken one contour and leave the rest light.','Draw the same subject from above and from the side.','Make a small still life with overlapping objects and a shared surface.','I started with simple shapes.|I compared at least two sizes.|I varied line weight.','Build a cat from circles and triangles.|Sketch your favourite fruit.|Draw a shoe from two angles.|Sketch a desk using five shapes.|Study a cup or garden tool.')
+add('Drawing & composition','draw','Use light to describe form','Imagine a ball lit from the upper left. Keep the upper left pale, shade the lower right and place a cast shadow on the ground to the right.','A consistent light direction makes a flat drawing feel solid. The cast shadow anchors it.','Place the outline away from the centre.|Choose a light source. Pick light, middle and dark ink colours.|Add the cast shadow on the opposite side.','Draw the same shape with the light coming from the other side.','Create a foreground object and a distant shape. Use the strongest contrast near your focal point.','I used three values.|All shadows agree with the light.|One shape attracts attention first.','Draw a sunny ball.|Draw an apple with a shadow.|Design a dramatic album cover.|Illustrate a quiet workspace.|Draw a vase near a window.')
+add('Creative coding','code','Draw a pattern with instructions','repeat 4\nmove 100\nturn 90\nend','The pen starts at the centre facing right. MOVE uses pixels and TURN rotates clockwise in degrees. A regular polygon turns 360 divided by its number of sides.','Run the example and trace the four corners.|Change repeat 4 to repeat 3 and turn 90 to turn 120.|Change the distance and predict the new shape. Use one loop at a time.','Build a hexagon with six equal moves and 60-degree turns.','Make a new pattern. Explain how the turn angle controls the result.','My code runs.|I predicted the shape.|I changed one instruction and tested it.','With an adult, make the square smaller.|Make a triangle and a square.|Try a five-point star using 144-degree turns.|Build a polygon logo using a repeat loop.|Create a simple border pattern with straight lines.')
+add('Animation','flip','Make a ball bounce','Frame 1: ball high on the left.\nFrame 2: a little lower.\nFrame 3: much lower.\nFrame 4: squashed at the ground.\nFrame 5: round again and rising.','Bigger gaps create faster movement at the same frame rate. A brief change of shape makes contact visible.','Draw the first frame. Choose Blank frame to see a faint guide from the last one.|Draw the next pose slightly farther along. Repeat for at least three frames.|Press Play. Compare 2 and 8 frames per second. Stop and adjust a pose.','Make a six-frame loop. Check the jump from the last frame back to the first.','Animate a complete action with a beginning, a change and a return. Save the notebook to replay it later.','I drew at least three frames.|Spacing changes the motion.|I tested the loop at two speeds.','Make a dot hop.|Animate a waving flag.|Create a bouncing title letter.|Sketch a small animated logo.|Show a flower opening slowly.')
+
+
+const inOrbit=location.protocol==='about:'&&window.parent!==window
+if(inOrbit){$('home').href='#';$('home').textContent='Return to journal';$('home').onclick=e=>{e.preventDefault();parent.postMessage('orbit-close',window.parent.location.origin)};$('send').hidden=false;$('send').onclick=()=>{if($('draft').value.trim())parent.postMessage({kind:'orbit-append',text:$('draft').value},window.parent.location.origin);else $('msg').textContent='Write something to append first.'}}
+const board=$('board'),ctx=board.getContext('2d')
+let book={},stage=0,frame=0,id,c,L,item,dirty=false,playing=0,stroke=null,letter='A'
+const opt=(node,name,val)=>$(node).add(new Option(name,val))
+levels.forEach((x,i)=>opt('level',x[0],i));courses.forEach((x,i)=>opt('course',x.name,i))
+$('level').value='3'
+const alphabet=document.createElement('select');alphabet.setAttribute('aria-label','Choose letter')
+for(const k of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')alphabet.add(new Option(k+' '+k.toLowerCase(),k))
+alphabet.onchange=()=>{letter=alphabet.value;draw()}
+$('tools').prepend(alphabet)
+function update(){
+ const n=Object.keys(book).filter(k=>k.startsWith(L+'-')&&book[k].done).length
+ $('total').textContent=n+' / '+courses.length*3+' lessons';$('meter').max=courses.length*3;$('meter').value=n
+ $('finish').textContent=item.done?'Reopen lesson':'Complete lesson'
+ $('list').replaceChildren()
+ for(const key of Object.keys(book)){
+ const d=book[key];if(!d.done&&!d.text&&!d.photo&&!d.bg&&!d.frames.some(x=>x.length))continue
+ const [l,i,j]=key.split('-').map(Number),b=document.createElement('button')
+ b.textContent=(d.done?'✓ ':'')+courses[i].name+' · '+(j+1)+' · '+levels[l][0].split(' ·')[0]
+ b.onclick=()=>{$('level').value=l;$('course').value=i;stage=j;render();$('prefs').scrollIntoView()}
+ $('list').append(b)
+ }
+}
+function changed(){dirty=true;$('storeMsg').textContent='Changes in this tab. Save your notebook to keep them.';update()}
+function render(){
+ stop();window.speechSynthesis?.cancel();stroke=null
+ L=+$('level').value;c=courses[+$('course').value];id=[L,$('course').value,stage].join('-')
+ item=book[id]??={text:'',frames:[[]],checks:[false,false,false],done:false,fps:4}
+ frame=0;$('fps').value=item.fps
+ $('badge').textContent=c.name+' · '+levels[L][1];$('title').textContent=c.title
+ $('stages').replaceChildren()
+ ;['1. Learn','2. Practise','3. Create'].forEach((label,i)=>{const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',stage===i);b.onclick=()=>{stage=i;render()};$('stages').append(b)})
+ $('tip').textContent=levels[L][2];$('example').textContent=c.example
+ $('why').textContent=c.why
+ $('task').textContent=['Follow the example','Change one thing','Make your own'][stage]
+ $('voice').textContent='Read lesson aloud'
+ $('demo').replaceChildren()
+ const samples={
+ 'Sketching':['<ellipse cx="58" cy="31" rx="29" ry="10"/>','<path d="M29 31L34 82 Q58 95 82 82L87 31"/>','<path d="M86 43 C123 36 117 80 83 75 M85 51 C105 44 105 71 84 66"/>'],
+ 'Drawing & composition':['<ellipse cx="74" cy="83" rx="37" ry="9" fill="#a9b9b3" stroke="none"/>','<circle cx="49" cy="50" r="34" fill="#b8d3c9"/>','<path d="M16 57 Q53 86 67 22 A34 34 0 0 1 16 57" fill="#497367" stroke="none"/><circle cx="35" cy="36" r="10" fill="#eef8dc" stroke="none"/>']
+ }
+ if(samples[c.name]){
+ const parts=samples[c.name]
+ $('demo').innerHTML='<svg viewBox="0 0 360 104" role="img" aria-label="Three drawing stages" fill="none" stroke="#21584b" stroke-width="2">'+[0,1,2].map(k=>'<g transform="translate('+120*k+' 0)">'+parts.slice(0,k+1).join('')+'</g>').join('')+'</svg>'
+ }
+ if(c.mode==='flip')$('demo').innerHTML='<svg viewBox="0 0 360 96" role="img" aria-label="Five bounce poses"><path d="M0 87H360" stroke="#39786c"/>'+[14,28,53,80,42].map((y,k)=>'<ellipse cx="'+(33+k*73)+'" cy="'+y+'" rx="'+(k===3?17:11)+'" ry="'+(k===3?7:11)+'" fill="#c15f37"/>').join('')+'</svg>'
+ const brief=c.briefs.split('|')[L]
+ const instructions=[c.steps.split('|'),[brief,c.practice,'Compare your version to the example. What did you change?'],[brief,c.project,'Review the checklist and revise the part that matters most.']][stage]
+ $('steps').replaceChildren(...instructions.map(t=>{let li=document.createElement('li');li.textContent=t;return li}))
+ $('prompt').textContent=brief;$('desk').textContent=['First attempt','Second draft','Final project'][stage]
+ $('draft').value=item.text;$('draft').className=c.mode==='code'?'code':'';$('draft').spellcheck=c.mode!=='code'
+ $('draft').placeholder=c.mode==='code'?'One command per line':c.mode==='text'?'Start with one sentence…':'Describe your idea…'
+ $('writeLabel').textContent=c.mode==='code'?'Drawing instructions':c.mode==='text'?'Your draft':'Optional caption'
+ $('tools').hidden=$('inkPNG').hidden=c.mode==='code';$('frames').hidden=c.mode!=='flip';$('run').hidden=c.mode!=='code';$('loadExample').hidden=c.mode!=='code';alphabet.hidden=c!==courses[0]
+ $('review').replaceChildren(...c.checks.split('|').map((s,i)=>{const l=document.createElement('label'),b=document.createElement('input');b.type='checkbox';b.checked=item.checks[i];b.onchange=()=>{item.checks[i]=b.checked;if(!b.checked)item.done=false;changed()};l.append(b,' '+s);return l}))
+ for(const k of ['msg','feedback','vmsg'])$(k).textContent=''
+ trail=new WeakMap();big(false);move(false);stroke=drag=pointer=null;$('imageMsg').textContent='';controls();draw();if(c.mode==='code'&&item.text)run();update()
+}
+
+const styles={
+ Pen:['M2 13Q22 -3 52 9','Use a steady line for outlines.'],
+ Pencil:['M2 13Q22 -3 52 9 M3 15Q23 0 52 11','Build up light, textured lines with several passes.'],
+ Marker:['M4 12L49 5','Try broad, translucent strokes over a coloured background.'],
+ Ink:['M2 14Q13 1 24 8T52 4','A slanted nib changes thickness when you turn.'],
+ Wash:['M4 12Q22 1 48 8','Layer soft, translucent colour for shadows.'],
+ Spray:['M5 12Q24 2 52 8','Increase size for a wider spray of fine dots.'],
+ Dots:['M3 12Q25 3 52 9','Draw a dotted path or decorate a border.'],
+ Rainbow:['M2 12Q25 -1 52 8','The colour changes as the line grows.'],
+ Line:['M2 14L51 3','Drag from one endpoint to the other.'],
+ Box:['M10 2H42V15H10Z','Drag between opposite corners to outline a rectangle.'],
+ Oval:['M44 9A17 7 0 1 1 10 9A17 7 0 1 1 44 9','Drag across the shape to draw an ellipse.'],
+ Star:['M26 0L29 6L38 6L31 10L34 16L26 12L18 16L21 10L14 6L23 6Z','Tap to stamp a star, or drag for a trail.']
+}
+const palette={'Forest':'#18483e','Black':'#172027','Slate':'#63708c','Blue':'#225acf','Aqua':'#039aaf','Green':'#3d9251','Gold':'#f5bc43','Orange':'#eb772d','Red':'#d63947','Rose':'#d85e98','Purple':'#7d4ab0','White':'#ffffff'}
+let brush='Pen',moving=false,drag=null,active=null,trail=new WeakMap(),historyMap=new WeakMap(),images=new WeakMap(),pointer=null,editingPhoto=false
+function buffer(){const canvas=document.createElement('canvas');canvas.width=760;canvas.height=460;return canvas.getContext('2d')}
+const layer=buffer(),temp=buffer()
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
+function tool(k){
+ brush=k;moving=false
+ for(const b of $('pens').children)b.setAttribute('aria-pressed',b.dataset.k===k)
+ $('erase').setAttribute('aria-pressed',k==='Erase')
+ $('brushTip').textContent=k==='Erase'?'Erase ink without affecting the photo or paper.':styles[k][1]
+ move(false)
+}
+for(const [k,[path]] of Object.entries(styles)){
+ const b=document.createElement('button');b.dataset.k=k
+ const w=({Pen:3,Pencil:1,Marker:8,Ink:5,Wash:10,Spray:5,Dots:4,Rainbow:4})[k]||2
+ b.innerHTML='<svg aria-hidden="true" viewBox="0 0 54 18"><path d="'+path+'" stroke="currentColor" stroke-width="'+w+'" fill="none" stroke-linecap="round" opacity="'+(['Wash','Marker'].includes(k)?.55:1)+'" stroke-dasharray="'+(k==='Dots'?'1 8':k==='Spray'?'1 5':'none')+'"/></svg>'+k
+ b.onclick=()=>tool(k);$('pens').append(b)
+}
+function matching(){for(const b of $('swatches').querySelectorAll('button'))b.classList.toggle('active',b.dataset.hex===$('ink').value)}
+for(const [name,hex] of Object.entries(palette)){
+ const b=document.createElement('button');b.title=name;b.setAttribute('aria-label',name+' ink');b.dataset.hex=hex;b.style.background=hex;b.onclick=()=>{$('ink').value=hex;matching();if(brush==='Erase'||brush==='Rainbow')tool('Pen')};$('swatches').append(b)
+}
+$('ink').oninput=matching;matching();tool('Pen')
+$('width').oninput=()=>$('sizeVal').value=$('width').value
+$('opacity').oninput=()=>$('alphaVal').value=$('opacity').value+'%'
+function big(on){$('workarea').classList.toggle('big',on);document.body.classList.toggle('focus',on);$('expand').textContent=on?'Exit expanded view':'Expand desk'}
+$('expand').onclick=()=>big(!$('workarea').classList.contains('big'))
+document.addEventListener('keydown',e=>{if(e.key==='Escape')big(false)})
+function move(on){moving=on;$('movePhoto').setAttribute('aria-pressed',on);board.classList.toggle('move',on);$('movePhoto').textContent=on?'Finish moving':'Move image'}
+function controls(){
+ $('workarea').hidden=c.mode==='text'&&!item.art
+ $('illustrate').hidden=c.mode!=='text'
+ $('illustrate').textContent=item.art?'Fold artwork':'Add a drawing or photo'
+ $('paper').value=item.bg||'White';$('paperColor').value=item.tone||'#fff2d0';$('paperColor').hidden=item.bg!=='Custom colour'
+ const a=item.photo;$('imageSettings').hidden=!a
+ if(a){$('zoom').value=a.zoom;$('fade').value=a.fade;$('hidePhoto').textContent=a.hidden?'Show':'Hide'}
+}
+$('illustrate').onclick=()=>{item.art=!item.art;controls();draw()}
+function refreshArt(){stop();controls();draw();changed()}
+$('paper').onchange=()=>{item.bg=$('paper').value;if(item.bg==='Blackboard')$('ink').value='#ffffff';else if($('ink').value==='#ffffff')$('ink').value='#18483e';matching();refreshArt()}
+$('paperColor').oninput=()=>{item.tone=$('paperColor').value;refreshArt()}
+function base(a,img,fill=false){
+ const rotated=a.angle%180!==0
+ return (fill?Math.max:Math.min)(760/(rotated?img.height:img.width),460/(rotated?img.width:img.height))
+}
+function picture(img,a){
+ if(a.hidden)return
+ const scale=base(a,img)*a.zoom/100
+ ctx.save();ctx.globalAlpha=a.fade/100;ctx.translate(a.x,a.y);ctx.rotate(a.angle*Math.PI/180)
+ ctx.drawImage(img,-img.width*scale/2,-img.height*scale/2,img.width*scale,img.height*scale);ctx.restore()
+}
+function paper(){
+ ctx.clearRect(0,0,760,460)
+ const bg=item.bg||'White'
+ if(bg!=='Transparent'){
+ let fill=({'Warm paper':'#fff0ce','Blackboard':'#193b37','Custom colour':item.tone||'#fff2d0'})[bg]||'#fff'
+ if(bg==='Sunset'||bg==='Sky'){
+ fill=ctx.createLinearGradient(0,0,0,460);fill.addColorStop(0,bg==='Sky'?'#83c2ec':'#775d9b');fill.addColorStop(.65,bg==='Sky'?'#e2f3ff':'#ffa37c');fill.addColorStop(1,bg==='Sky'?'#fffdfa':'#ffecb6')
+ }
+ ctx.fillStyle=fill;ctx.fillRect(0,0,760,460)
+ }
+ ctx.fillStyle='#bed2df'
+ if(bg==='Ruled'||bg==='Grid')for(let y=30;y<460;y+=30)ctx.fillRect(0,y,760,1)
+ if(bg==='Grid')for(let x=20;x<760;x+=30)ctx.fillRect(x,0,1,460)
+ if(bg==='Dot grid')for(let x=20;x<760;x+=24)for(let y=14;y<460;y+=24)ctx.fillRect(x,y,2,2)
+ if(bg==='Ruled'){ctx.fillStyle='#efb8b1';ctx.fillRect(64,0,1,460)}
+ const a=item.photo
+ if(a&&images.has(a))picture(images.get(a),a)
+}
+$('addPhoto').onclick=()=>$('imageFile').click()
+$('imageFile').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return
+ const owner=item
+ try{
+ if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>16e6)throw Error()
+ const img=await createImageBitmap(f)
+ if(img.width*img.height>50000000){img.close();throw Error()}
+ const t=document.createElement('canvas'),ratio=Math.min(1,1520/Math.max(img.width,img.height))
+ t.width=Math.max(1,Math.round(img.width*ratio));t.height=Math.max(1,Math.round(img.height*ratio));t.getContext('2d').drawImage(img,0,0,t.width,t.height);img.close()
+ if(owner!==item)return
+ const a={src:t.toDataURL('image/webp',.9),x:380,y:230,fade:100,zoom:100,angle:0,hidden:false}
+ images.set(a,t);item.photo=a;move(false);refreshArt()
+ $('imageMsg').textContent='Image added behind your ink. Lower its opacity to trace. Your saved notebook includes this image.'
+ }catch{$('imageMsg').textContent='Choose a JPG, PNG or WebP up to 16 MB and 50 megapixels.'}
+}
+$('movePhoto').onclick=()=>{stop();move(!moving)}
+for(const tag of ['fit','fill','rotate','hide','delete'])$(tag+'Photo').onclick=()=>{
+ const a=item.photo;if(!a)return
+ move(false)
+ if(tag==='delete'){if(!confirm('Remove this photo from the current lesson? Ink stays.'))return;delete item.photo;$('imageMsg').textContent=''}
+ else if(tag==='hide')a.hidden=!a.hidden
+ else if(tag==='rotate')a.angle=(a.angle+90)%360
+ else{const img=images.get(a);a.hidden=false;a.x=380;a.y=230;a.zoom=tag==='fit'?100:Math.min(400,Math.ceil(100*base(a,img,true)/base(a,img)))}
+ refreshArt()
+}
+for(const k of ['zoom','fade'])$(k).oninput=()=>{item.photo[k]=+$(k).value;item.photo.hidden=false;refreshArt()}
+function path(g,pts,dx=0,dy=0){
+ g.beginPath();g.moveTo(pts[0][0]+dx,pts[0][1]+dy)
+ for(const [x,y] of pts)g.lineTo(x+dx,y+dy)
+ if(pts.length===1)g.lineTo(pts[0][0]+dx+.01,pts[0][1]+dy)
+ g.stroke()
+}
+function inkStroke(g,s){
+ const pts=s.p,k=s.k||'Pen',w=s.w,[x,y]=pts[0],[X,Y]=pts[pts.length-1]
+ g.save();g.lineCap=g.lineJoin='round';g.lineWidth=w;g.fillStyle=g.strokeStyle=s.color;g.globalAlpha=(s.opacity??100)/100
+ const alpha=g.globalAlpha
+ if(k==='Erase'){g.globalCompositeOperation='destination-out';path(g,pts)}
+ else if(k==='Line')path(g,[pts[0],[X,Y]])
+ else if(k==='Box')g.strokeRect(x,y,X-x,Y-y)
+ else if(k==='Oval'){g.beginPath();g.ellipse((x+X)/2,(y+Y)/2,Math.abs(X-x)/2,Math.abs(Y-y)/2,0,0,Math.PI*2);g.stroke()}
+ else if(k==='Wash'||k==='Pencil'){
+ for(let i=0;i<6;i++){g.lineWidth=k==='Wash'?w*(3-i*.45):Math.max(.6,w*.18);g.globalAlpha=alpha*(k==='Wash'?.085:.28);path(g,pts,k==='Wash'?0:Math.sin(5*i)*w*.38,k==='Wash'?0:Math.cos(2*i)*w*.42)}
+ }else if(k==='Marker'){g.lineCap='square';g.lineWidth=w*2;g.globalAlpha=alpha*.55;path(g,pts)}
+ else if(k==='Ink'){
+ const d=w*.76;g.beginPath()
+ for(const [a,b] of pts)g.lineTo(a-d,b+d*.58)
+ for(let i=pts.length-1;i>=0;i--)g.lineTo(pts[i][0]+d,pts[i][1]-d*.58)
+ g.closePath();g.fill();g.lineWidth=Math.max(1,w*.16);path(g,pts)
+ }else if(['Spray','Star','Dots','Rainbow'].includes(k)){
+ let seed=(x*431+y*971+53)|0
+ function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+ const step=k==='Spray'?Math.max(3,w/2):k==='Rainbow'?4:Math.max(6,w*(k==='Star'?3:1.9))
+ let carry=0,num=0
+ function stamp(a,b){
+ if(k==='Spray'){g.globalAlpha=alpha*.6;for(let j=0;j<23;j++){const r=Math.sqrt(random())*w*1.6,t=random()*Math.PI*2;g.fillRect(a+r*Math.cos(t),b+r*Math.sin(t),1+w/30,1+w/30)}}
+ else{g.beginPath();if(k==='Star'){for(let j=0;j<10;j++){let r=w*(j%2?.43:1.14),t=j*Math.PI/5-Math.PI/2;g.lineTo(a+r*Math.cos(t),b+r*Math.sin(t))}g.closePath()}
+ else{if(k==='Rainbow')g.fillStyle='hsl('+num*5+' 78% 49%)';g.arc(a,b,k==='Rainbow'?Math.max(2.2,w/2):w/2,0,Math.PI*2)}g.fill()}num++
+ }
+ stamp(x,y)
+ for(let i=1;i<pts.length&&num<12000;i++){
+ const [a,b]=pts[i-1],dx=pts[i][0]-a,dy=pts[i][1]-b,len=Math.hypot(dx,dy)
+ if(!len)continue
+ for(let t=step-carry;t<=len&&num<12000;t+=step)stamp(a+t*dx/len,b+t*dy/len)
+ carry=(carry+len)%step
+ }
+ }else path(g,pts)
+ g.restore()
+}
+function paint(list,alpha=1){
+ let cache=trail.get(list)
+ if(!cache){cache=buffer();for(const s of list)if(s!==stroke)inkStroke(cache,s);trail.set(list,cache)}
+ ctx.save();ctx.globalAlpha=alpha
+ if(stroke&&list===item.frames[frame]){temp.clearRect(0,0,760,460);temp.drawImage(cache.canvas,0,0);inkStroke(temp,stroke);ctx.drawImage(temp.canvas,0,0)}
+ else ctx.drawImage(cache.canvas,0,0)
+ ctx.restore()
+}
+function draw(clean=false,onlyInk=false){
+ if(onlyInk)ctx.clearRect(0,0,760,460);else paper()
+ if(!clean&&c===courses[0]){ctx.fillStyle='#a7b7ac80';ctx.font='bold 184px Georgia';ctx.fillText(letter+' '+letter.toLowerCase(),26,210);ctx.fillRect(20,216,720,2);ctx.fillRect(20,425,720,2)}
+ if(!playing&&!clean&&frame>0)paint(item.frames[frame-1],.14)
+ paint(item.frames[frame])
+ const f=item.frames[frame]
+ $('undo').disabled=!f.length;$('redo').disabled=!historyMap.get(f)?.length
+ $('counter').textContent=(frame+1)+' / '+item.frames.length
+ $('prev').disabled=frame===0;$('next').disabled=frame===item.frames.length-1;$('remove').disabled=item.frames.length===1
+ $('blank').disabled=$('clone').disabled=item.frames.length>=24
+}
+function stop(){clearInterval(playing);playing=0;$('play').textContent='Play'}
+function point(e){const r=board.getBoundingClientRect();return [clamp(Math.round((e.clientX-r.left)*760/r.width),0,760),clamp(Math.round((e.clientY-r.top)*460/r.height),0,460)]}
+board.onpointerdown=e=>{
+ if($('tools').hidden||pointer!==null||e.button!==0)return
+ stop();board.setPointerCapture(e.pointerId);pointer=e.pointerId
+ if(moving&&item.photo){drag=[...point(e),item.photo.x,item.photo.y];return}
+ stroke={k:brush,w:+$('width').value,color:$('ink').value,opacity:+$('opacity').value,p:[point(e)]}
+ const list=item.frames[frame];historyMap.delete(list);list.push(stroke);item.done=false;dirty=true;draw()
+}
+board.onpointermove=e=>{
+ if(e.pointerId!==pointer)return
+ const [x,y]=point(e)
+ if(drag){item.photo.x=clamp(drag[2]+x-drag[0],0,760);item.photo.y=clamp(drag[3]+y-drag[1],0,460);dirty=true;draw()}
+ else if(stroke){if(['Line','Box','Oval'].includes(stroke.k))stroke.p[1]=[x,y];else stroke.p.push([x,y]);draw()}
+}
+board.onlostpointercapture=board.onpointerup=board.onpointercancel=e=>{
+ if(e.pointerId!==pointer)return
+ const f=item.frames[frame];if(stroke&&trail.has(f))inkStroke(trail.get(f),stroke)
+ pointer=null;drag=null;stroke=null;draw();changed()
+}
+$('erase').onclick=()=>tool(brush==='Erase'?'Pen':'Erase')
+function edit(fn){stop();fn();item.done=false;draw();changed()}
+$('undo').onclick=()=>edit(()=>{const f=item.frames[frame],stack=historyMap.get(f)||[];if(f.length)stack.push([f.pop()]);historyMap.set(f,stack);trail.delete(f)})
+$('redo').onclick=()=>edit(()=>{const f=item.frames[frame],stack=historyMap.get(f);if(stack?.length)for(const s of stack.pop())f.push(s);trail.delete(f)})
+$('clear').onclick=()=>{if(confirm('Clear ink from this frame? You can use Redo to bring it back.'))edit(()=>{const f=item.frames[frame];historyMap.set(f,[f.splice(0)]);trail.delete(f)})}
+$('inkPNG').onclick=()=>{stop();draw(true,true);const a=document.createElement('a');a.download='Ink-'+id+'-'+(frame+1)+'.png';a.href=board.toDataURL();a.click();draw()}
+
+$('prev').onclick=()=>{stop();frame=Math.max(0,frame-1);draw()}
+$('next').onclick=()=>{stop();frame=Math.min(item.frames.length-1,frame+1);draw()}
+$('blank').onclick=()=>edit(()=>item.frames.splice(++frame,0,[]))
+$('clone').onclick=()=>edit(()=>{const d=structuredClone(item.frames[frame]);item.frames.splice(++frame,0,d)})
+$('remove').onclick=()=>{if(confirm('Delete this frame?'))edit(()=>{item.frames.splice(frame,1);frame=Math.max(0,frame-1)})}
+$('fps').onchange=()=>{stop();item.fps=+$('fps').value;changed();draw()}
+$('play').onclick=()=>{if(playing){stop();draw();return}if(item.frames.length<2){$('msg').textContent='Add another frame first.';return}
+ $('msg').textContent='';$('play').textContent='Stop';frame=0;playing=setInterval(()=>{frame=(frame+1)%item.frames.length;draw()},1000/item.fps);draw()}
+function run(){
+ paper()
+ const lines=item.text.trim().toLowerCase().split(/\n/);let count=0,loop=null,ops=[]
+ try{
+ for(const [i,line] of lines.entries()){
+ if(!line.trim())continue
+ const [op,val,extra]=line.trim().split(/\s+/),n=Number(val)
+ if(op==='end'&&loop&&!val){for(let j=0;j<loop.n;j++)ops.push(...loop.ops);loop=null;continue}
+ if(extra||!Number.isFinite(n)||Math.abs(n)>720)throw Error('Line '+(i+1)+': give one number between -720 and 720.')
+ if(op==='repeat'&&Number.isInteger(n)&&n>=1&&n<=36&&!loop){loop={n,ops:[]};continue}
+ if(!['move','turn'].includes(op))throw Error('Line '+(i+1)+': use move, turn, repeat 1–36 or end. No nested loops.')
+ ;(loop?loop.ops:ops).push([op,n])
+ }
+ if(loop)throw Error('Close your repeat block with end.')
+ if(!ops.length||ops.length>1500)throw Error('Enter 1–1500 drawing instructions after repeats.')
+ let x=380,y=230,a=0,off=false;ctx.beginPath();ctx.moveTo(x,y)
+ for(const [op,v] of ops){if(op==='turn')a+=v*Math.PI/180;else{x+=v*Math.cos(a);y+=v*Math.sin(a);ctx.lineTo(x,y);if(x<0||x>760||y<0||y>460)off=true;if(v)count++}}
+ if(!count)throw Error('Include a nonzero move to draw a line.')
+ ctx.lineWidth=4;ctx.strokeStyle='#17635b';ctx.stroke()
+ $('feedback').textContent=count+' moves. '+(off?'Try shorter moves to stay on the page.':Math.hypot(x-380,y-230)<.01?'You returned to the starting point.':'Your line ends away from the starting point.');return true
+ }catch(e){$('feedback').textContent=e.message;return false}
+}
+$('draft').oninput=()=>{item.text=$('draft').value;item.done=false;$('feedback').textContent='';changed()}
+$('run').onclick=run
+$('loadExample').onclick=()=>{if(item.text&&!confirm('Replace this code with the example?'))return;$('draft').value=c.example;$('draft').oninput();run()}
+function review(){
+ if(c.mode==='code')return run()
+ const t=item.text.trim(),lines=t.split(/\n/).filter(x=>x.trim()).length
+ let hint=''
+ if(c.mode==='text'){
+ if(!t)hint='Write a first line to begin.'
+ else if(c===courses[3]&&!/^subject\s*:/im.test(t))hint='Add a Subject: line to help a busy reader.'
+ else if(c===courses[3]&&!t.includes('?'))hint='Can you turn the requested action into one clear question?'
+ else if(c===courses[4]&&lines<2)hint='Try a line break where you want a pause.'
+ else if(c===courses[6]&&lines<3)hint='Separate your setting and each speaker on new lines.'
+ else if(c===courses[2]&&!/subject\s*:/i.test(t))hint='Add a subject to name the request.'
+ else if(c===courses[1]&&lines<2)hint='Put the greeting and body on separate lines.'
+ }else if(c.mode==='flip'&&item.frames.filter(f=>f.length).length<3)hint='Draw on at least three frames to finish.'
+ else if(!item.frames.some(f=>f.length))hint='Try a mark on the drawing area.'
+ $('feedback').textContent=hint||(c.mode==='text'?t.split(/\s+/).length+' words. '+c.checks.split('|')[1]+' Check this yourself.':'Review your work using the checklist below.')
+ return c.mode==='text'?!!t:!hint
+}
+$('reviewBtn').onclick=review
+$('finish').onclick=()=>{if(!item.done&&(!review()||!item.checks.every(Boolean))){$('msg').textContent='Try the task and tick all three checks first.';return}
+ item.done=!item.done;changed();$('msg').textContent=item.done?(stage===2?'Project complete. Try another course.':'Lesson complete. Choose the next stage above.'):'Lesson reopened.'}
+function file(data,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+$('saveAll').onclick=()=>{const data=JSON.stringify({version:1,book,id});if(new Blob([data]).size>5e7){$('storeMsg').textContent='Notebook exceeds 50 MB. Export artwork as PNG and remove some images before saving.';return}file(data,'Orbit-notebook.json','application/json');dirty=false;$('storeMsg').textContent='Download requested. Check your saved file before closing.'}
+$('saveText').onclick=()=>{if(item.text.trim())file(item.text,'Orbit-'+id+'.txt','text/plain');else $('msg').textContent='Add text or a caption first.'}
+$('saveImage').onclick=()=>{stop();if(c.mode==='code'){if(!run())return}else draw(true)
+ const a=document.createElement('a');a.download='Orbit-'+id+'-frame-'+(frame+1)+'.png';a.href=board.toDataURL();a.click();if(c.mode!=='code')draw()}
+$('restore').onchange=async e=>{
+ try{
+ const f=e.target.files[0];if(!f)return
+ if(f.size>50000000)throw Error()
+ const o=JSON.parse(await f.text())
+ if(o.version!==1||Array.isArray(o.book)||!o.book||!Object.hasOwn(o.book,o.id)||typeof o.id!=='string')throw Error()
+ for(const [k,v] of Object.entries(o.book)){
+ if(!/^[0-4]-(?:[0-9]|1[01])-[0-2]$/.test(k)||typeof v.text!=='string'||v.text.length>12000||typeof v.done!=='boolean'||!Array.isArray(v.checks)||v.checks.length!==3||!v.checks.every(x=>typeof x==='boolean')||![2,4,8,12].includes(v.fps)||!Array.isArray(v.frames)||!v.frames.length||v.frames.length>24)throw Error()
+ if(v.photo){
+ const a=v.photo
+ if(typeof a.src!=='string'||!/^data:image\/(?:png|webp|jpeg);base64,[a-zA-Z0-9+/=]+$/.test(a.src)||![0,90,180,270].includes(a.angle)||![a.x,a.y,a.zoom,a.fade].every(Number.isFinite)||a.x<0||a.x>760||a.y<0||a.y>460||a.zoom<10||a.zoom>400||a.fade<0||a.fade>100||typeof a.hidden!=='boolean')throw Error()
+ const img=new Image();img.src=a.src;await img.decode();if(img.naturalWidth>1520||img.naturalHeight>1520)throw Error();images.set(a,img)
+ }
+ for(const fr of v.frames){if(!Array.isArray(fr))throw Error();for(const s of fr)if(typeof s.color!=='string'||!/^#[a-f0-9]{6}$/i.test(s.color)||!Number.isInteger(s.w)||s.w<1||s.w>64||(s.k!==undefined&&!Object.hasOwn(styles,s.k)&&s.k!=="Erase")||(s.opacity!==undefined&&(!Number.isFinite(s.opacity)||s.opacity<5||s.opacity>100))||!Array.isArray(s.p)||!s.p.length||!s.p.every(p=>Array.isArray(p)&&p.length===2&&p.every(x=>Number.isFinite(x)&&Math.abs(x)<=5000)))throw Error()}
+ }
+ if(dirty&&!confirm('Replace your current unsaved lessons with the file?'))return
+ book=o.book;const [l,i,j]=o.id.split('-');$('level').value=l;$('course').value=i;stage=+j;dirty=false;render();$('storeMsg').textContent='Notebook opened.'
+ }catch{$('storeMsg').textContent='Choose a valid Orbit notebook up to 50 MB.'}finally{e.target.value=''}}
+$('voice').onclick=()=>{
+ if(!window.speechSynthesis){$('vmsg').textContent='Read-aloud needs a browser speech voice.';return}
+ if(speechSynthesis.speaking){speechSynthesis.cancel();$('voice').textContent='Read lesson aloud';return}
+ const u=new SpeechSynthesisUtterance([c.title,c.example,$('prompt').textContent,...Array.from($('steps').children,x=>x.textContent),c.why].join('. '))
+ u.lang='en-IN';u.rate=L===0||L===4?.82:.96;u.onend=u.onerror=()=>$('voice').textContent='Read lesson aloud';$('voice').textContent='Stop reading';speechSynthesis.speak(u)
+}
+$('level').onchange=$('course').onchange=()=>{stage=0;render()}
+$('size').onclick=()=>{$('size').textContent=document.body.classList.toggle('large')?'Standard text':'Larger text'}
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}}
+render()
+</script></body></html>

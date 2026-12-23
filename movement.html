@@ -1,0 +1,94 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Orbit Atelier · The studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111511;color:#faf6ed;font:16px/1.55 system-ui}main{max-width:1120px;margin:auto;padding:24px 5% 80px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{letter-spacing:3px;font-size:13px;margin-bottom:25px}small,a{color:#f2cf94}small{letter-spacing:2px;text-transform:uppercase;font-size:11px}button,select{font:inherit;padding:11px 17px;border-radius:30px;background:#262e25;border:1px solid #485043;color:inherit;cursor:pointer;max-width:100%}button:hover{border-color:#efd4a0}button.on,.gold{background:#f0cf95;color:#191c16}nav{justify-content:start;margin:18px 0}article,.hero{background:#20271f;border:1px solid #394236;padding:clamp(18px,3vw,35px);border-radius:24px;margin-bottom:16px}.hero{background:radial-gradient(ellipse at 85% 140%,#9e884e 0%,#395546 45%,#1b2b24 85%);padding:40px 5%}h1,h2{font:normal clamp(36px,5vw,62px)/1.05 Georgia;margin:12px 0}h2{font-size:30px}p{color:#d0d6ca;max-width:70ch}a{text-underline-offset:4px}.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start}label{display:block;margin:14px 0}select{display:block;width:100%;margin-top:6px}input{accent-color:#efcf91;width:19px;height:19px;vertical-align:middle}iframe{width:100%;aspect-ratio:16/9;border:none;border-radius:15px;margin-top:14px}.step{border-radius:14px;text-align:left;width:100%;margin:5px 0}.meal{border-bottom:1px solid #424c3e;padding:15px 0}.meal b{display:block}progress{width:100%;accent-color:#eac686}#joke{font:30px/1.3 Georgia}button:disabled{opacity:.5;cursor:default}@media(max-width:700px){.cols{display:block}button{font-size:14px;padding:10px 13px}}
+</style>
+<main><header><b>◯ ORBIT / ATELIER</b><a href="./" id=back>Back to Orbit</a></header>
+<div class=hero><small id=kicker></small><h1 id=head></h1><p id=lead></p></div>
+<a href="./gym.html">Weekly gym plan ↗</a><nav><button class=on>Gym</button><button>Yoga</button><button>Meal planner</button><button>Laugh lounge</button></nav>
+<section id=train><article><b>Before you begin</b><p>These general classes are for adults in good health with a reasonable fitness level. Check the NHS suitability notes first. Ask a healthcare professional before starting if you have health concerns, an injury, recent surgery, are pregnant or recently gave birth. Stop immediately if you feel pain or become unwell.</p>
+<label><input type=checkbox id=ready> I’ve checked suitability for this session.</label></article>
+<div class=cols><article><small id=phase></small><h2 id=lesson></h2><p id=cue></p><a id=source target=_blank rel=noopener>NHS class & safety notes ↗</a><div id=screen></div><p><button class=gold id=watch>Play guided video</button></p><button id=finish>Complete step</button></article>
+<article><small>Session plan</small><h2 id=count></h2><progress id=meter></progress><div id=steps></div><p>Take breaks as needed. Select any step to review it. Checkmarks last until you close or reload this page.</p><button id=reset>Reset this session</button></article></div></section>
+<section hidden id=food><div class=cols><article><small>Personal preferences</small><h2>Build a sample day</h2>
+<form id=menu>
+<label>Food preference<select id=diet><option>Vegetarian</option><option>Vegan</option><option>Eggs & vegetarian</option><option>Non-vegetarian</option></select></label>
+<label>Flavour<select id=taste><option>Rajasthani</option><option>South Indian</option><option>Mild & simple</option></select></label>
+<label>Goal<select id=goal><option>Everyday balance</option><option>Strength training</option><option>Weight management</option></select></label>
+<label>Health & suitability<select id=health required><option value="">Choose one</option><option value=ok>Adult without special dietary needs</option><option value=review>Medical condition, allergy or special diet</option><option value=review>Under 18, pregnant or breastfeeding</option><option value=review>Unsure or prefer not to answer</option></select></label>
+<button class=gold>Show suggestions</button></form><p>Your selections stay on this page. No measurements or medical records are sent to Lalit.</p></article>
+<article><small>One day · Indian kitchen</small><div id=plan aria-live=polite><p>Choose your preferences to see meal ideas.</p></div><p>Sample combinations only. Portions and nutrition targets need individual assessment. Check ingredients before eating.</p><a href="https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/" target=_blank rel=noopener>NHS Eatwell Guide ↗</a></article></div></section>
+<section hidden id=fun><article><small id=round></small><p id=joke></p><p id=punch aria-live=polite></p><div class=row><button id=reveal class=gold>Reveal punchline</button><button id=next>Next round →</button></div></article>
+<article><h2>The Alalalala challenge</h2><p>Pass the screen around. One person performs the prompt using only “alalalala”. Everyone else guesses the scene. Give the group a point for each correct guess. Anyone can pass.</p><button id=prompt>Show secret prompt</button><p id=secret aria-live=polite></p><div class=row><button id=point disabled>Guessed it +1</button><b id=points>Team score · 0</b><button id=restart>Restart</button></div></article></section>
+</main><script>
+const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll('nav button')]
+if(location.protocol==='file:')$('back').hidden=true
+const copy=[
+['01 / Strength','Gym essentials','A guided bodyweight session for home or the gym. Preview the squat, then follow 25 minutes of instructor-led movement. No weights required.'],
+['02 / Flow','Find your flow','A 50-minute NHS Vinyasa class. Allow extra time to set up and reflect. This is a flowing practice for people comfortable with exercise.'],
+['03 / Nutrition','What sounds good today?','Choose a familiar flavour, eating pattern and training goal. Build a sample menu without counting calories.'],
+['04 / Entertainment','Alalalalalalala!','One screen, a few friends and absolutely no singing skills required.']]
+const base='https://www.nhs.uk/live-well/exercise/'
+const sessions=[
+[['Technique preview','Squat','Watch the demonstration before trying it. Notice the instructor’s stance, knee direction and depth. Use a comfortable range and skip the move if it hurts.','1763919389001','strength-and-flex-exercise-plan-how-to-videos/#1763919389001'],
+['5 min','Warm-up','Clear the floor and follow the instructor at an easy pace. Start with smaller movements and build gradually.','3216857466001','strength-and-resistance/body-blast-warm-up/'],
+['10 min','Lower-body workout','Follow the instructor’s pace only while you feel in control. Pause between movements if needed. Focus on steady repetitions and comfortable breathing.','3215023246001','strength-and-resistance/body-blast-legs/'],
+['10 min','Cool down','Follow the guided stretches slowly. Keep breathing and avoid forcing a stretch. Take a moment to notice how you feel.','3218283908001','strength-and-resistance/body-blast-cool-down/']],
+[['Preparation','Set up your space','Use a non-slip surface with room to reach in every direction. Preview the class and decide whether the transitions feel familiar.'],
+['50 min','Vinyasa with LJ','Watch the instructor demonstrate each transition. Coordinate your breath with the cues. Pause whenever you need to and skip positions that feel uncomfortable.','3216857453001','pilates-and-yoga/yoga-with-lj/'],
+['Reflection','Finish quietly','After the instructor finishes, take a moment before standing. Which movement felt comfortable? Which transition would you like to ask about?'] ]]
+let tab=0,pos=[0,0],done=[new Set(),new Set()]
+function draw(){
+ const list=sessions[tab],i=pos[tab],s=done[tab],v=list[i]
+ $('screen').replaceChildren()
+ $('phase').textContent=v[0];$('lesson').textContent=v[1];$('cue').textContent=v[2]
+ $('source').href=base+(v[4]||list[1][4]);$('watch').hidden=!v[3]
+ $('finish').disabled=$('watch').disabled=!$('ready').checked
+ $('finish').textContent=s.has(i)?'Undo step':'Complete step'
+ $('count').textContent=s.size===list.length?'Session complete':s.size+' of '+list.length+' steps'
+ $('meter').max=list.length;$('meter').value=s.size;$('steps').replaceChildren()
+ list.forEach((row,n)=>{let b=document.createElement('button');b.className='step'+(i===n?' on':'');b.textContent=(s.has(n)?'✓ ':n+1+'. ')+row[1]+' · '+row[0];b.onclick=()=>{pos[tab]=n;draw()};$('steps').append(b)})
+}
+buttons.forEach((b,n)=>b.onclick=()=>{
+ tab=n;buttons.forEach(x=>x.classList.toggle('on',x===b))
+ ;['kicker','head','lead'].forEach((id,i)=>$(id).textContent=copy[n][i])
+ $('screen').replaceChildren();$('train').hidden=n>1;$('food').hidden=n!==2;$('fun').hidden=n!==3
+ $('ready').checked=false;if(n<2)draw()
+})
+$('ready').onchange=draw
+$('watch').onclick=()=>{
+ let f=document.createElement('iframe');f.title=$('lesson').textContent;f.allowFullscreen=true
+ f.src='https://players.brightcove.net/79855382001/EkC1XU82e_default/index.html?videoId='+sessions[tab][pos[tab]][3]
+ $('screen').replaceChildren(f)
+}
+$('finish').onclick=()=>{let i=pos[tab],s=done[tab];if(s.has(i))s.delete(i);else{s.add(i);let next=sessions[tab].findIndex((_,j)=>!s.has(j));if(next>=0)pos[tab]=next}draw()}
+$('reset').onclick=()=>{done[tab].clear();pos[tab]=0;draw()}
+buttons[0].click()
+const dishes=[
+['Besan chilla with coriander chutney','Bajra roti, mixed sabzi and dal','Guava with roasted chana','Vegetable khichdi and cucumber'],
+['Idli with sambar','Rice, vegetable poriyal and rasam','Fruit and chickpea sundal','Dosa with tomato chutney and greens'],
+['Vegetable poha with peas','Phulka, lentils and carrots','Seasonal fruit with roasted gram','Rice, pumpkin and green beans']]
+$('menu').onchange=()=>{$('plan').textContent='Submit to update your menu.'}
+$('menu').onsubmit=e=>{
+ e.preventDefault();let out=$('plan')
+ if($('health').value!=='ok'){out.textContent='Please ask a registered dietitian or your clinician for a suitable plan. Bring your food preferences, allergies, current care plan and goals. Automatic menus are paused.';return}
+ let d=$('diet').selectedIndex,g=$('goal').selectedIndex,t=$('taste').selectedIndex
+ let meals=dishes[t].slice(),protein=['paneer','tofu','eggs','chicken'][d]
+ meals[3]+=' with '+protein
+ if(g===1)meals[2]+=' and '+['plain curd','fortified soy drink','a boiled egg','plain curd'][d]
+ if(g===2)meals[1]+=' with cucumber and tomato salad'
+ out.innerHTML='<h2>'+['Everyday balance','Training day','Regular meals'][g]+'</h2>'+meals.map((m,i)=>'<div class=meal><b>'+['Breakfast','Lunch','Snack','Dinner'][i]+'</b>'+m+'</div>').join('')+'<p>'+['Include varied foods across the week.','Plan around your session time and appetite.','Discuss personal weight goals with a qualified dietitian.'][g]+'</p>'
+}
+const jokes=[['Trainer: “Aaj legs karenge?”','“Sir, kal bhi inhi se ghar jaana hai.”'],['I asked my yoga mat for some space.','It rolled away.'],['Why did the dumbbells start a podcast?','They had a lot to get off their chest.'],['Mummy: “Gym ki membership ka kya hua?”','“Mummy, paise toh har mahine jaa rahe hain. Consistency dekho!”'],['My smartwatch says I broke a record.','I hit snooze with both hands.'],['Why did the treadmill quit?','It felt like it was going nowhere.']]
+let j=0,k=0,score=0
+function joke(){$('round').textContent='Comedy club / '+(j+1)+' of '+jokes.length;$('joke').textContent=jokes[j][0];$('punch').textContent='';$('reveal').disabled=false}
+$('reveal').onclick=()=>{$('punch').textContent=jokes[j][1];$('reveal').disabled=true}
+$('next').onclick=()=>{j=(j+1)%jokes.length;joke()};joke()
+let prompts=['A cricket commentator during the last ball','A gym trainer counting one final rep for the fifth time','A wedding DJ losing power','A newsreader announcing a missing samosa','A professor discovering a surprise holiday','A film villain ordering chai','An astronaut finding a mosquito','A sleepy alarm clock']
+function hide(){$('secret').textContent='';$('point').disabled=true;$('prompt').textContent='Show secret prompt'}
+$('prompt').onclick=()=>{if($('secret').textContent){hide();return}$('secret').textContent=prompts[k++%prompts.length];$('prompt').textContent='Pass';$('point').disabled=false}
+$('point').onclick=()=>{$('points').textContent='Team score · '+(++score);hide()}
+$('restart').onclick=()=>{score=0;k=0;secretsShuffle();hide();$('points').textContent='Team score · 0'}
+function secretsShuffle(){for(let i=prompts.length-1;i>0;i--){let n=Math.floor(Math.random()*(i+1));[prompts[i],prompts[n]]=[prompts[n],prompts[i]]}}
+secretsShuffle()
+</script></html>
