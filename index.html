@@ -1,1 +1,35 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Orbit Atelier · Welcome home</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101c1b"><meta name="description" content="Explore daily practice, illustrated postcards, creative classes and guided movement at Orbit Atelier."><link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./main.css"></head><body><div id="root"></div><noscript>Enable JavaScript for the interactive rooms.</noscript><script src="./main.js"></script></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memories · Lalit Choudhary’s Orbit Atelier</title>
+<meta name="description" content="Welcome to Orbit Atelier by Lalit Choudhary. Keep photographs, short films and written memories together, and turn a moment into a creative story.">
+<meta name="theme-color" content="#152e28"><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="memories.css"><link rel="preload" as="image" href="retreat.webp">
+</head><body>
+<header><div class="wrap row"><a class="brand" href="./"><span class="orbit"></span><div>Orbit Atelier<small>by Lalit Choudhary</small></div></a>
+<nav><a href="day.html">My day</a><a href="day.html#journal">Journal</a><a href="?room=2" aria-current="page">Memories</a><a href="movement.html">Fitness</a><a href="creative.html">Studio</a></nav>
+<a class="prime" href="social.html">✦　Orbit Social</a></div></header>
+<main class="wrap">
+<section class="view">
+<div class="story"><div class="label">Lalit Choudhary’s Orbit Atelier</div>
+<h1>Life, <em>collected.</em></h1><p>A photograph, a few seconds of film, a line you want to remember. Keep them together here.</p>
+<div class="actions"><button class="gold" id="create">＋　Add a memory</button><a class="glass" href="trends.html">Trend studio　↗</a></div></div>
+<button class="audio glass" id="guide" aria-label="Aalam voice guide"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M3 10v4M8 6v12M13 2v20M18 7v10M23 11v2"/></svg><span>Aalam guide</span></button>
+</section>
+<p class="privacy" id="status" role="status">Saved in this browser on this device. Keep your originals. Clearing site data removes the gallery.</p>
+<div class="row tools"><h2>My memories <sup id="count"></sup></h2><div class="actions"><input type="search" id="query" aria-label="Search your memories" placeholder="Search memories"><select id="sort" aria-label="Sort memories"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div></div>
+<div class="actions" id="filters"><button aria-pressed="true">All</button><button>Photos</button><button>Films</button><button>Notes</button><button>Favourites</button></div>
+<div id="cards"></div>
+<section id="rooms"><div class="label">Around the house</div><h2>Find your next room</h2>
+<div class="doors"><a href="gym.html">Gym ↗</a><a href="movement.html#yoga">Yoga ↗</a><a href="movement.html#kitchen">Kitchen ↗</a><a href="movement.html#lounge">Laugh lounge ↗</a></div></section>
+<footer class="row"><span>Orbit Atelier　/　Lalit Choudhary</span><a href="day.html#aalam">Ask Aalam ↗</a></footer></main>
+<dialog id="editor"><form id="memory">
+<div class="row"><h2 id="heading">Add a memory</h2><button type="button" data-dismiss aria-label="Close editor">×</button></div>
+<label>Title<input id="title" maxlength="110" required placeholder="A moment worth keeping"></label>
+<label>Date<input type="date" id="date" required></label>
+<label>Photograph or film · optional<input id="clip" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime"></label>
+<small id="hint">JPEG, PNG, WebP, MP4, WebM or MOV. Up to 100 MB. Playback depends on your browser.</small>
+<label>What do you want to remember?<textarea rows="4" maxlength="5000" id="note" placeholder="The light on the water, the sound of…"></textarea></label>
+<p class="privacy">Anyone using this browser profile can see saved memories. Nothing is posted to GitHub.</p>
+<p id="error" role="alert"></p><button class="dark" id="save">Save memory</button></form></dialog>
+<dialog id="reader"><div class="row"><div id="stamp" class="label"></div><button data-dismiss aria-label="Close viewer">×</button></div>
+<div id="visual"></div><h2 id="name"></h2><p id="caption"></p><div class="actions"><button id="edit">Edit</button><button id="export">Download</button><a href="trends.html" class="dark">Trend studio ↗</a><button id="del">Delete</button></div></dialog>
+<script src="memories.js"></script></body></html>

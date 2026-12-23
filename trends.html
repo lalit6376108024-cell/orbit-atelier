@@ -1,0 +1,143 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Orbit Atelier · Lalit Choudhary</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#183f39;font:16px/1.5 system-ui;margin:0}header,main{padding:22px 4%}header{background:#123d38;color:white}header p{margin:5px 0;color:#d3e6db}h1,h2{font:normal 2.1rem Georgia;margin:6px 0}h2{font-size:1.6rem;margin:0 0 10px}small{letter-spacing:.11em;text-transform:uppercase;font-weight:700;font-size:.74rem}header small{color:#ffd699}p{margin:9px 0}.flex{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.split{justify-content:space-between}button,input,textarea,select,a{font:inherit;border:1px solid #c2d0c8;background:white;color:#17403b;padding:9px 12px;border-radius:12px;max-width:100%}button,a{cursor:pointer;font-size:.92rem;text-decoration:none;font-weight:600}button:hover,a:hover{border-color:#16483d;background:#e3f1ec}.go{background:#176153;color:white}.go:hover{background:#11423a}header button{background:#dcf4cf}label{display:block;font-size:.88rem;font-weight:600;margin:9px 0}input:not([type=checkbox]),select,textarea{display:block;width:100%;margin-top:5px;font-size:1rem;font-weight:400}textarea{resize:vertical;min-height:88px}input[type=checkbox]{accent-color:#154c41;width:20px;height:20px;flex:none}
+section,details{background:white;border-radius:19px;border:1px solid #e1e6dc;padding:19px;margin-bottom:16px;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:650}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px}.box{padding:12px 0;border-top:1px solid #dae4d9}.muted{font-size:.87rem;color:#506a63}.chip{font-size:.84rem;background:#e2f2e5;border-radius:24px;padding:6px 12px}.scroll{max-height:430px;overflow:auto}#report{background:#fce6bc;color:#423922;position:sticky;top:0;z-index:2;text-align:center}#report:not(:empty){padding:10px}#desk{border-top:5px solid #edb56b}#sources{background:#eef5ef;padding:12px;border-radius:12px}#sources a{display:block;margin:4px 0}video,img{width:100%;max-height:200px;object-fit:contain}button:disabled{opacity:.5}#picked{font-weight:600}.flex>label{flex:1;min-width:130px}#ideas{margin:10px 0}
+@media(max-width:740px){.grid{display:block}section,details{padding:14px}h1{font-size:1.7rem}}
+</style>
+<header><div class="flex split"><small>Orbit Home / Memories</small><button id=exit>Back to Orbit</button></div><h1>Memory & trend studio</h1><p>Collect moments, spot a theme and turn it into your own story.</p></header>
+<div id=report role=status></div><main>
+<details><summary>My social profiles · link shortcuts</summary><p>Paste profile links from any platform. Open each site to sign in there. No passwords, feed syncing or automatic posting.</p>
+<form id=connect><label>Account label<input id=handle maxlength=70 required placeholder="@yourname"></label><label>Public profile link<input id=profile type=url required placeholder="https://…"></label><button>Add profile</button></form><div id=accounts></div></details>
+<div class=grid><div>
+<section><h2>Collect a moment</h2>
+<label>From Orbit Home<select id=local><option value="">Choose a saved photo, video or moment</option></select></label><div id=preview></div>
+<form id=collect><label>Social post or web link<input id=url type=url placeholder="https://…"></label><label>Give it a name<input id=title required maxlength=120 placeholder="First light after the rain"></label><label>Tags, separated by commas<input id=tags maxlength=160 placeholder="morning, Jaipur, reflection"></label><label>What caught your eye?<textarea id=note maxlength=1600 placeholder="A sound, colour or idea…"></textarea></label><div class=flex><button class=go id=save>Add to collection</button><button type=button id=clearEntry>Clear form</button></div></form></section>
+<section><h2>My collection</h2><div id=stats></div><p class=muted>Top tags from your collection. Choose a tag to filter.</p><div id=ideas class=flex></div>
+<label>Find sources<input type=search id=find placeholder="Search title, tags or platform"></label>
+<div class=flex><button id=all>Select results</button><button id=none>Unselect all</button></div><div class=scroll id=cards></div>
+<button class=go id=build>Build trend from selection</button></section></div>
+<div>
+<section id=desk><small>Trend editor</small><h2 id=heading>New story</h2>
+<p id=picked></p><div id=sources></div>
+<form id=edit><label>Trend name<input id=name maxlength=140 required></label>
+<div class=flex><label>Story format<select id=format><option>Short video</option><option>Carousel</option><option>Photo diary</option><option>Long post</option></select></label><label>Audience or channel<input id=target maxlength=100 placeholder="Instagram, LinkedIn…"></label></div>
+<button type=button id=generate>Draft from moments</button>
+<label>Opening line<input id=hook maxlength=300></label>
+<label>Scenes or slides<textarea id=scenes rows=6 maxlength=12000></textarea></label>
+<label>Caption<textarea id=caption maxlength=4000></textarea></label><label>Hashtags<input id=hash maxlength=600></label>
+<div class=flex><label>Stage<select id=stage><option>Draft</option><option>Ready</option><option>Published manually</option></select></label><label>Planned date<input type=date id=date></label></div>
+<div class=flex><button class=go>Save trend</button><button type=button id=copy>Copy post</button><button type=button id=download>Export text</button><button type=button id=new>New</button></div></form></section>
+<section><h2>Saved trends</h2><div id=library></div></section></div></div>
+<details open><summary>Local storage & backups</summary><p class=muted>Anyone using this browser profile on this Orbit address can see the board. Use a separate browser profile for each customer. Clearing browser data removes it. Backups include links, notes and trends, not original media. Keep your original files too. Only reuse content you have permission to share.</p><button id=backup>Download backup</button><label>Restore a studio backup<input type=file id=restore accept=".json"></label></details>
+</main><script>
+'use strict'
+const $=id=>document.getElementById(id),key='orbit.memory.studio.v1',fields=['name','format','target','hook','scenes','caption','hash','stage','date']
+let board={accounts:[],items:[],trends:[]},selected=[],editing='',story='',media='',dirty=false,collectDirty=false,records=[],locked=false,previous=null
+const tell=t=>$('report').textContent=t
+function node(tag,text,cls=''){let n=document.createElement(tag);n.textContent=text;n.className=cls;return n}
+function btn(t,fn){let b=node('button',t);b.type='button';b.onclick=fn;return b}
+function link(h,t){let a=node('a',t+' ↗');a.href=safe(h);a.target='_blank';a.rel='noopener noreferrer';return a}
+function safe(h){const u=new URL(h);if(!['https:','http:'].includes(u.protocol)||u.username||u.password)throw Error();return u.href}
+function platform(h){return new URL(h).hostname.replace(/^(www\.|m\.)/,'')}
+const id=()=>crypto.randomUUID()
+function commit(next){
+ try{if(locked||localStorage.getItem(key)!==previous){tell('Storage unavailable or updated in another tab. Reopen the studio first.');return false}
+ const s=JSON.stringify(next);localStorage.setItem(key,s);previous=s;board=next;return true}catch{tell('Could not save. Check browser storage or download a backup.');return false}}
+function validate(b){
+ const str=x=>typeof x==='string'
+ if(!['accounts','items','trends'].every(k=>Array.isArray(b[k])&&new Set(b[k].map(x=>x.id)).size===b[k].length&&b[k].every(x=>str(x.id)&&x.id)))throw Error()
+ for(const x of b.accounts)if(!str(x.label)||!safe(x.url))throw Error()
+ for(const x of b.items)if(![x.title,x.url,x.tags,x.note,x.file].every(str)||(x.url&&!safe(x.url))||(x.file&&!/^[a-zA-Z0-9_-]+\.(jpe?g|webp|png|mov|mp4|webm)$/i.test(x.file)))throw Error()
+ for(const x of b.trends)if(!fields.every(k=>str(x[k]))||!Array.isArray(x.ids)||!x.ids.every(i=>b.items.some(m=>m.id===i)))throw Error()
+ return b}
+try{previous=localStorage.getItem(key);if(previous)board=validate(JSON.parse(previous))}catch{locked=true;tell('Cannot open browser storage. Existing data left untouched.')}
+$('connect').onsubmit=e=>{e.preventDefault();try{let url=safe($('profile').value);if(board.accounts.some(x=>x.url===url))return tell('Profile already linked.')
+ if(commit({...board,accounts:[...board.accounts,{id:id(),label:$('handle').value,url}]})){e.target.reset();render();tell('Profile shortcut saved.')}}catch{tell('Enter an HTTP or HTTPS profile link.')}}
+function preview(){let p=$('preview');p.replaceChildren();if(!media)return
+ let m=document.createElement(/\.(png|jpg|jpeg|webp)$/i.test(media)?'img':'video');m.controls=true;m.preload='metadata';const f=records.find(r=>r.file===media)?.blob;if(f){m.src=URL.createObjectURL(f);p.append(m)}}
+function reset(){editing=media='';$('local').value='';$('collect').reset();$('save').textContent='Add to collection';collectDirty=false;preview()}
+$('clearEntry').onclick=reset
+$('local').onchange=()=>{let x=records[+$('local').value];if(!$('local').value){media='';preview();return}if(x){media=x.file||'';$('title').value=x.title;$('note').value=x.note||'';collectDirty=true;preview()}}
+$('collect').oninput=()=>collectDirty=true
+$('collect').onsubmit=e=>{e.preventDefault()
+ let url='';try{if($('url').value)url=safe($('url').value)}catch{return tell('Use an HTTP or HTTPS link.')}
+ let x={id:editing||id(),title:$('title').value.trim(),tags:$('tags').value,note:$('note').value,file:media,url}
+ if(!x.title)return tell('Give your moment a name.')
+ if(commit({...board,items:[x,...board.items.filter(m=>m.id!==x.id)]})){if(!selected.includes(x.id)){selected.push(x.id);dirty=true}reset();$('find').value='';render();tell('Saved and selected for your trend.')}}
+
+
+const tags=x=>x.tags.toLowerCase().split(',').map(t=>t.trim().replace(/^#+/,'')).filter(Boolean)
+const source=x=>x.url?platform(x.url):'Orbit'
+const matches=()=>board.items.filter(x=>[x.title,x.note,x.tags,source(x)].join(' ').toLowerCase().includes($('find').value.toLowerCase()))
+const chosen=()=>selected.map(i=>board.items.find(x=>x.id===i)).filter(Boolean)
+function pick(){dirty=true;render()}
+$('all').onclick=()=>{selected=[...new Set([...selected,...matches().map(x=>x.id)])];pick()}
+$('none').onclick=()=>{selected=[];pick()}
+$('find').oninput=render
+function render(){
+ for(let k of ['accounts','ideas','cards','library','sources'])$(k).replaceChildren()
+ for(let a of board.accounts){
+ let d=node('div','','flex box');d.append(link(a.url,a.label+' · '+platform(a.url)),btn('Unlink',()=>{if(commit({...board,accounts:board.accounts.filter(t=>t!==a)}))render()}));$('accounts').append(d)}
+ let count=new Map()
+ for(let x of board.items)for(let t of new Set(tags(x)))count.set(t,(count.get(t)||0)+1)
+ $('stats').textContent=board.items.length+' moments · '+new Set(board.items.map(source)).size+' sources'
+ for(let [t,n] of [...count].sort((a,b)=>b[1]-a[1]).slice(0,7)){
+ let b=btn('#'+t+' · '+n,()=>{$('find').value=t;render()});b.className='chip';$('ideas').append(b)}
+ for(let x of matches()){
+ let div=node('div','','box'),l=node('label','','flex'),c=node('input','');c.type='checkbox';c.checked=selected.includes(x.id);c.onchange=()=>{selected=c.checked?[...selected,x.id]:selected.filter(i=>i!==x.id);pick()};l.append(c,x.title)
+ let row=node('div','','flex')
+ if(x.url)row.append(link(x.url,source(x)))
+ row.append(btn('Edit',()=>{if(collectDirty&&!confirm('Replace the unsaved moment?'))return;reset();editing=x.id;media=x.file;preview();for(let k of ['title','url','tags','note'])$(k).value=x[k];$('save').textContent='Update moment';$('title').focus()}),
+ btn('Delete',()=>{if(board.trends.some(t=>t.ids.includes(x.id)))return tell('Remove this source from saved trends first.')
+ if(confirm('Remove from collection? Original media stays in Orbit.')&&commit({...board,items:board.items.filter(m=>m!==x)})){selected=selected.filter(i=>i!==x.id);if(editing===x.id)reset();render()}}))
+ div.append(l,node('p',x.tags,'muted'),row);$('cards').append(div)}
+ $('picked').textContent=selected.length+' selected · use arrows to reorder'
+ for(const [i,x] of chosen().entries()){
+ let d=node('div','','flex');d.append(node('span',(i+1)+'. '+x.title))
+ for(const j of [i-1,i+1])if(j>=0&&j<selected.length)d.append(btn(j<i?'↑':'↓',()=>{[selected[i],selected[j]]=[selected[j],selected[i]];pick()}))
+ d.append(btn('×',()=>{selected.splice(i,1);pick()}));$('sources').append(d)}
+ if(!selected.length)$('sources').textContent='Add a moment or select one from your collection.'
+ for(const x of board.trends){
+ let div=node('div','','box'),r=node('div','','flex')
+ r.append(btn('Open',()=>openStory(x)),btn('Duplicate',()=>openStory(x,true)),btn('Delete',()=>{if(confirm('Delete this saved trend?')&&commit({...board,trends:board.trends.filter(t=>t!==x)})){if(story===x.id)clearStory();render()}}))
+ div.append(node('b',x.name),node('p',[x.stage,x.format,x.target,x.date].filter(Boolean).join(' · '),'muted'),r);$('library').append(div)}
+ if(!board.trends.length)$('library').textContent='Your saved drafts will appear here.'
+}
+function clearStory(){story='';selected=[];dirty=false;$('edit').reset();$('heading').textContent='New story'}
+function openStory(x,copy=false){
+ if(dirty&&!confirm('Replace the current unsaved draft and selection?'))return
+ clearStory()
+ if(x){story=copy?'':x.id;selected=x.ids.slice();for(let k of fields)$(k).value=x[k]
+ if(copy){$('name').value+=' · copy';$('stage').value='Draft';dirty=true}else $('heading').textContent='Edit story'}
+ render();$('desk').scrollIntoView();tell('')}
+$('new').onclick=()=>openStory(null)
+$('edit').oninput=()=>dirty=true
+$('build').onclick=$('generate').onclick=()=>{
+ let a=chosen();if(!a.length)return tell('Select at least one moment first.')
+ if(['scenes','caption','hook','hash'].some(k=>$(k).value)&&!confirm('Replace the opening, scenes, caption and hashtags with a fresh draft?'))return
+ const i=$('format').selectedIndex,theme=tags(a[0])[0]||a[0].title
+ if(!$('name').value)$('name').value=theme+' · '+$('format').value
+ $('hook').value=['Watch how this begins — ','Swipe through ','A day I want to remember — ','What I learned from '][i]+theme
+ $('scenes').value=a.map((x,j)=>[j*5+'–'+(j+1)*5+' s', 'Slide '+(j+1),'Photo '+(j+1),'Paragraph '+(j+1)][i]+' · '+x.title+'\n'+(x.note||['Show one detail in motion.','Add one clear takeaway.','Describe the light and mood.','Explain what changed.'][i])).join('\n\n').slice(0,12000)
+ $('caption').value=a.map(x=>x.note||x.title).join('\n\n').slice(0,4000)
+ $('hash').value=[...new Set(a.flatMap(tags))].map(t=>'#'+t.replace(/\s+/g,'')).join(' ').slice(0,600)
+ dirty=true;$('desk').scrollIntoView();tell('Editable draft ready. Review the wording before saving.')}
+$('edit').onsubmit=e=>{e.preventDefault();const x={id:story||id(),ids:selected.slice()};for(let k of fields)x[k]=$(k).value
+ if(commit({...board,trends:[x,...board.trends.filter(t=>t.id!==x.id)]})){story=x.id;dirty=false;$('heading').textContent='Edit story';render();tell('Trend saved on this browser.')}}
+function download(name,text){let a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+const post=()=>['hook','caption','hash'].map(k=>$(k).value).filter(Boolean).join('\n\n')
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(post());tell('Post copied.')}catch{tell('Clipboard unavailable. Use Export text.')}}
+$('download').onclick=()=>download('Orbit-story.txt',[$('name').value,$('scenes').value,post(),...chosen().map(x=>x.url)].filter(Boolean).join('\n\n'))
+$('backup').onclick=()=>download('Orbit-studio.json',JSON.stringify(board))
+$('restore').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;if(f.size>10000000)throw Error();let b=validate(JSON.parse(await f.text()));if(confirm('Replace all studio data and drafts with this backup?')&&commit(b)){clearStory();reset();render();tell('Backup restored.')}}catch{tell('Choose a valid Orbit Studio backup under 10 MB.')}finally{e.target.value=''}}
+window.canLeave=()=>!(dirty||collectDirty)||confirm('Leave without saving changes?')
+window.onbeforeunload=e=>{if(dirty||collectDirty){e.preventDefault();e.returnValue=true}}
+window.useOrbit=rows=>{records=rows;$('local').options.length=1;rows.forEach((x,i)=>$('local').add(new Option(x.day+' · '+x.title,String(i))))}
+$('exit').onclick=()=>location.assign('./?room=2')
+render()
+const request=indexedDB.open('OrbitAtelier.Room2',1)
+request.onupgradeneeded=()=>request.result.createObjectStore('moments',{keyPath:'id'})
+request.onsuccess=()=>{const q=request.result.transaction('moments').objectStore('moments').getAll()
+q.onsuccess=()=>window.useOrbit(q.result.map(x=>({day:x.date,title:x.title,note:x.note,file:x.file?x.id+'.'+({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','video/webm':'webm','video/mp4':'mp4','video/quicktime':'mov'}[x.file.type]||'mp4'):'',blob:x.file})))}
+</script></html>
+

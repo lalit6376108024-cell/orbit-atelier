@@ -63,7 +63,7 @@ $('watch').onclick=()=>{
 }
 $('finish').onclick=()=>{let i=pos[tab],s=done[tab];if(s.has(i))s.delete(i);else{s.add(i);let next=sessions[tab].findIndex((_,j)=>!s.has(j));if(next>=0)pos[tab]=next}draw()}
 $('reset').onclick=()=>{done[tab].clear();pos[tab]=0;draw()}
-buttons[0].click()
+buttons[Math.max(0,['#gym','#yoga','#kitchen','#lounge'].indexOf(location.hash))].click()
 const dishes=[
 ['Besan chilla with coriander chutney','Bajra roti, mixed sabzi and dal','Guava with roasted chana','Vegetable khichdi and cucumber'],
 ['Idli with sambar','Rice, vegetable poriyal and rasam','Fruit and chickpea sundal','Dosa with tomato chutney and greens'],
