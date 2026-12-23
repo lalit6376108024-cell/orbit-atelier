@@ -1,35 +1,247 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Memories · Lalit Choudhary’s Orbit Atelier</title>
-<meta name="description" content="Welcome to Orbit Atelier by Lalit Choudhary. Keep photographs, short films and written memories together, and turn a moment into a creative story.">
-<meta name="theme-color" content="#152e28"><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="memories.css"><link rel="preload" as="image" href="retreat.webp">
-</head><body>
-<header><div class="wrap row"><a class="brand" href="./"><span class="orbit"></span><div>Orbit Atelier<small>by Lalit Choudhary</small></div></a>
-<nav><a href="day.html">My day</a><a href="day.html#journal">Journal</a><a href="?room=2" aria-current="page">Memories</a><a href="movement.html">Fitness</a><a href="creative.html">Studio</a></nav>
-<a class="prime" href="social.html">✦　Orbit Social</a></div></header>
-<main class="wrap">
-<section class="view">
-<div class="story"><div class="label">Lalit Choudhary’s Orbit Atelier</div>
-<h1>Life, <em>collected.</em></h1><p>A photograph, a few seconds of film, a line you want to remember. Keep them together here.</p>
-<div class="actions"><button class="gold" id="create">＋　Add a memory</button><a class="glass" href="trends.html">Trend studio　↗</a></div></div>
-<button class="audio glass" id="guide" aria-label="Aalam voice guide"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M3 10v4M8 6v12M13 2v20M18 7v10M23 11v2"/></svg><span>Aalam guide</span></button>
-</section>
-<p class="privacy" id="status" role="status">Saved in this browser on this device. Keep your originals. Clearing site data removes the gallery.</p>
-<div class="row tools"><h2>My memories <sup id="count"></sup></h2><div class="actions"><input type="search" id="query" aria-label="Search your memories" placeholder="Search memories"><select id="sort" aria-label="Sort memories"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div></div>
-<div class="actions" id="filters"><button aria-pressed="true">All</button><button>Photos</button><button>Films</button><button>Notes</button><button>Favourites</button></div>
-<div id="cards"></div>
-<section id="rooms"><div class="label">Around the house</div><h2>Find your next room</h2>
-<div class="doors"><a href="gym.html">Gym ↗</a><a href="movement.html#yoga">Yoga ↗</a><a href="movement.html#kitchen">Kitchen ↗</a><a href="movement.html#lounge">Laugh lounge ↗</a></div></section>
-<footer class="row"><span>Orbit Atelier　/　Lalit Choudhary</span><a href="day.html#aalam">Ask Aalam ↗</a></footer></main>
-<dialog id="editor"><form id="memory">
-<div class="row"><h2 id="heading">Add a memory</h2><button type="button" data-dismiss aria-label="Close editor">×</button></div>
-<label>Title<input id="title" maxlength="110" required placeholder="A moment worth keeping"></label>
-<label>Date<input type="date" id="date" required></label>
-<label>Photograph or film · optional<input id="clip" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime"></label>
-<small id="hint">JPEG, PNG, WebP, MP4, WebM or MOV. Up to 100 MB. Playback depends on your browser.</small>
-<label>What do you want to remember?<textarea rows="4" maxlength="5000" id="note" placeholder="The light on the water, the sound of…"></textarea></label>
-<p class="privacy">Anyone using this browser profile can see saved memories. Nothing is posted to GitHub.</p>
-<p id="error" role="alert"></p><button class="dark" id="save">Save memory</button></form></dialog>
-<dialog id="reader"><div class="row"><div id="stamp" class="label"></div><button data-dismiss aria-label="Close viewer">×</button></div>
-<div id="visual"></div><h2 id="name"></h2><p id="caption"></p><div class="actions"><button id="edit">Edit</button><button id="export">Download</button><a href="trends.html" class="dark">Trend studio ↗</a><button id="del">Delete</button></div></dialog>
-<script src="memories.js"></script></body></html>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Orbit Atelier · Lalit Choudhary</title><script>if(new URLSearchParams(location.search).get('room')==='2')location.replace('./memories.html')</script><link rel="icon" href="favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px 'Segoe UI',sans-serif}main{max-width:1220px;margin:auto;padding:0 4% 60px}header,nav,.row,.task,.week{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between}header{padding:24px 0;flex-wrap:wrap}.brand{font:bold 25px Georgia;letter-spacing:-1px}.logo{display:inline-block;width:23px;height:23px;border:5px solid var(--a);border-radius:50%;vertical-align:-3px;margin-right:8px;box-shadow:inset 0 0 0 3px var(--bg);background:var(--a)}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--card);padding:10px 14px;border-radius:10px;border:1px solid var(--line);max-width:100%}button,select{cursor:pointer}button:hover{border-color:var(--a)}nav button{border-color:transparent;background:none}.primary,.active{background:var(--a);color:var(--card)}section,article{background:var(--card);border-radius:19px;border:1px solid var(--line);padding:22px}section{position:relative;overflow:hidden;background:var(--sky);padding:32px;color:#173730;border:0}svg{position:absolute;right:0;bottom:0;height:100%;width:68%}section div{position:relative}small,label{font-size:12px;font-weight:600;letter-spacing:.5px}h1{font:normal clamp(29px,4vw,48px) Georgia;margin:10px 0}h2{font:normal 24px Georgia;margin:0}p{line-height:1.55;margin:8px 0}.tools{margin:22px 0;flex-wrap:wrap}.week{gap:7px;flex:1}.week button{flex:1;padding:9px 2px;font-size:12px}.week b{display:block;font-size:17px;margin-top:4px}.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:20px}aside{display:grid;align-content:start;gap:18px}.task{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;padding:17px 0}.task span{flex:1}.task time{font-variant-numeric:tabular-nums;font-size:13px;opacity:.75}.task small{color:var(--a);font-weight:500}.task i{border:1px solid var(--a);width:21px;height:21px;border-radius:50%;text-align:center;font-style:normal}.done i{background:var(--a);color:var(--card)}.done span{text-decoration:line-through;opacity:.6}label{display:block;margin:16px 0 7px}textarea,input[type=text]{width:100%;font-size:15px}textarea{resize:vertical;min-height:108px}form button{margin-top:14px}.ring{border-radius:50%;padding:10px;width:104px;height:104px;flex:none}.ring b{display:grid;place-items:center;background:var(--card);height:100%;border-radius:50%;font-size:23px}.bars{display:flex;gap:9px;margin-top:20px}.bars div{flex:1;text-align:center;font-size:12px}.bars i{display:block;height:68px;border-radius:6px;margin-bottom:7px}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px;margin-top:18px}video{width:100%;max-height:390px;background:black;border-radius:12px}article{min-width:0;overflow-wrap:anywhere}#status{font-size:13px}#notice{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:12px;z-index:3}#notice:empty,[hidden]{display:none!important}summary{cursor:pointer}details{margin-top:16px}input[type=file]{width:100%}
+@media(max-width:800px){.grid{grid-template-columns:1fr}nav{order:3;width:100%;gap:0}nav button{flex:1;padding:9px 4px}.week{flex-basis:100%}section{padding:20px 18px 75px}svg{height:60%;width:100%}article{padding:16px}.task{gap:8px}.task small{max-width:26%}.tools{gap:8px}}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:24px;width:min(550px,94vw);max-height:90vh}dialog::backdrop{background:#071d2099}dialog p{font-size:16px}.entry{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.entry img{max-height:340px;width:100%;object-fit:contain;border-radius:12px}.entry p{white-space:pre-wrap}.activity{display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--line)}.activity .task{border:0;min-width:0}.record{font-size:13px;padding:8px;white-space:nowrap;color:var(--a)}.current{background:var(--bg);border-radius:12px;padding:0 7px}#now{margin-bottom:18px}#now p{max-width:72ch}#now small{color:var(--a)}#now button{margin-top:6px}#failure{color:var(--ink);font-size:14px}.entry small{opacity:.75}input[type=checkbox]{accent-color:var(--a)}@media(max-width:600px){.activity .task small{display:none}.activity .task{font-size:14px}}
+main{max-width:1500px;padding:0 5% 64px}body{font:15px/1.45 'Segoe UI',Arial,sans-serif}header{padding:21px 0}.brand{font:24px Georgia;letter-spacing:6px}.logo{border:1px solid currentColor;background:none;box-shadow:none;position:relative;margin-right:14px}.logo:after{content:'';position:absolute;inset:3px -6px;border:1px solid;transform:rotate(-35deg);border-radius:50%}button,input,textarea,select,article,section,dialog,.week button,.entry img,video{border-radius:3px}select,nav button{font-size:13px}nav button.active{background:none;color:var(--ink);border-bottom:1px solid var(--a)}nav button{padding:8px 16px}section{background:#161715;color:ivory;height:clamp(340px,34vw,490px);display:flex;align-items:center;padding:5%}section:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#090b0cee,#090b0c80 46%,#090b0c11),var(--cover) center 48%/cover;filter:saturate(.68)}section div{max-width:620px}h1{font:normal clamp(52px,6.3vw,98px)/1.05 Georgia;letter-spacing:-.045em;margin:18px 0}h2{font:normal 30px/1.18 Georgia;letter-spacing:-.6px}small,#stamp,.kicker{font:600 10px/1.6 Arial;text-transform:uppercase;letter-spacing:1.65px}#stamp{color:#edcf98}#mission{display:block;font-size:15px;color:#eee9e0}section button{background:#f5ecdb;color:#282117;border:0;padding:14px 22px;margin-top:26px}section button:hover{background:white}#dots{position:absolute;bottom:6%;right:4%}#dots button{padding:7px;background:transparent;color:white;border-bottom:2px solid transparent;margin:0 5px;font:14px Georgia}#dots .lit{border-color:#f4d392}#features,.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}#features{margin:20px 0 30px}.photo{position:relative;overflow:hidden;background:#211f1a;color:#fff;text-align:left;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;border:0;min-height:178px;aspect-ratio:2/1;width:100%}.photo img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;z-index:-2;transition:transform .6s;filter:saturate(.68)}.photo:hover img{transform:scale(1.06)}.photo:after{position:absolute;content:'';inset:0;background:linear-gradient(0deg,#090805e6,transparent 95%);z-index:-1}.photo strong{font:normal 29px Georgia;letter-spacing:-.6px;margin-top:5px}.photo em{font:20px Georgia;position:absolute;right:18px;top:14px;text-shadow:0 1px 6px black}.thumb{height:52px;width:65px;object-fit:cover;border-radius:2px}.task{padding:12px 0}.task small{letter-spacing:.4px;font-size:10px}#guidePic{width:100%;height:165px;object-fit:cover;margin:14px 0}#now{padding:26px 32px}#now h2{margin-top:8px}.tools{margin:16px 0}#studio{padding:32px 0}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.chips button{font-size:13px}.shelf .photo{aspect-ratio:1.65;min-height:205px}.shelf strong{font-size:26px}.shelf em{border:1px solid #ffffffaa;background:#0004;display:grid;place-items:center;border-radius:50%;height:40px;width:40px}.records{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:22px 0}.records a{background:var(--card);color:var(--ink);padding:32px;text-decoration:none;border-top:2px solid var(--a)}.records strong{display:block;font:clamp(36px,5vw,80px) Georgia;color:var(--a)}.records a:hover{background:var(--line)}#player{width:min(850px,93vw)}iframe{width:100%;aspect-ratio:16/9;border:0;background:black;margin:15px 0}a{color:var(--a)}.sub{font-size:13px;opacity:.86;margin:16px 0}.row{flex-wrap:wrap}#studio .primary{margin:8px 0}#progress .row{flex-wrap:nowrap}
+@media(max-width:1000px){.shelf{grid-template-columns:1fr 1fr}.task small{display:none}.photo{padding:14px}.photo strong{font-size:23px}nav button{padding:8px}}
+@media(max-width:800px){header{padding:16px 0}.brand{font-size:20px}nav button{font-size:12px;padding:8px 3px}section{padding:24px;height:370px}h1{font-size:46px}#features{display:flex;overflow:auto;gap:10px;margin:12px 0}#features button{min-width:72%;min-height:150px}.thumb{width:42px;height:42px}.task{gap:6px}.task i{flex:none}#now{padding:18px}#dots{bottom:4%}.photo strong{font-size:23px}.shelf,.records{grid-template-columns:1fr}.shelf .photo{min-height:180px}.task time{font-size:11px}.week{gap:4px}#studio input{width:100%}#progress h2{font-size:23px}}
+a{color:var(--a);text-underline-offset:4px}nav{flex-wrap:wrap}header{flex-wrap:wrap}.brand span{font:13px 'Segoe UI',sans-serif;letter-spacing:.035em;display:block;margin:4px 0 0 40px}#featureLinks{display:flex;gap:16px;flex-wrap:wrap;padding:15px 0}#upload{padding:22px}
+@media(max-width:800px){#features{display:grid;grid-template-columns:1fr}#features button{width:100%;min-width:0}nav{gap:5px}nav button{min-width:50px}#hero{height:auto;min-height:345px}#hero h1{font-size:clamp(34px,10vw,54px)}#hero span{font-size:16px}.tools>.row{flex-wrap:wrap;gap:6px}.week button{min-width:0;padding:8px 0;font-size:12px}.tools input{min-width:0;max-width:49%}.activity{min-width:0}.activity .task{min-width:0}.tools{gap:10px}#status{font-size:12px}#layout{min-width:0}.task span{overflow-wrap:anywhere}}
+</style>
+<main><header><div class=brand><i class=logo></i>ORBIT<span>Atelier by Lalit Choudhary</span></div><nav><button>My day</button><button>Journal</button><button>Memories</button><button>Fitness</button><button>Records</button><a href="day.html#paths" style="color:var(--a);padding:6px" onclick="this.href=document.getElementById('journey').href">Progress ↗</a></nav><select id=theme aria-label="Color theme"></select></header>
+<section id=hero><div><small id=stamp></small><h1 id=heading></h1><span id=mission></span><button id=cta></button></div><div id=dots></div></section>
+<div id=features></div><div id=studio hidden></div><div id=agenda></div>
+<dialog id=player><div class=row><small>NHS · Online video</small><button onclick="$('player').close()">Close</button></div><h2 id=videoName></h2><div id=screen></div><div class=row><a id=source target="_blank" rel="noopener">Watch on NHS and review suitability ↗</a><button class=primary id=saveClass>Log this session</button></div><p class=sub>Check the NHS guidance before starting, especially for specialist classes. If playback is unavailable, open the NHS link.</p></dialog>
+<div class="row tools"><div class=week id=week></div><div class=row><button onclick="shift(-7)" aria-label="Previous week">‹</button><input type=date id=day aria-label="Selected date"><button onclick="shift(7)" aria-label="Next week">›</button><button onclick="choose(local(new Date()))">Today</button></div></div>
+<div class="row tools"><span id=status>Loading your day…</span><button onclick="refresh()">↻ Refresh my day</button></div>
+<article id=now></article>
+<dialog id=sheet><div class=row><small id=when></small><button onclick="closeEntry()">Close</button></div><img id=guidePic alt=""><h2 id=activity></h2><p id=guide></p>
+<form id=moment><input type=hidden name=key id=key>
+<label for=note id=question></label><textarea id=note maxlength=12000 name=note placeholder="A few words, a visual, or both"></textarea>
+<label for=visual>Photo or video · up to 100 MB</label><input type=file id=visual name=visual accept=".jpg,.jpeg,.png,.webp,.mp4,.webm,.mov">
+<label><input type=checkbox name=complete id=complete> Mark this activity complete too</label>
+<button class=primary>Save moment</button><p id=failure role=status></p></form><div id=history></div></dialog>
+<div class=grid id=layout><article id=plan><div class=row><h2>Daily routine</h2><small id=count></small></div><div id=list></div></article>
+<aside><article><a id=journey style="color:var(--a);font-size:20px" href="day.html#paths">Daily progress ↗</a><p>Six paths · Reflections · Aalam</p></article>
+<article id=notes><h2>Daily journal</h2><form id=journal><label for=priority>One priority</label><input id=priority name=priority type=text maxlength=250 placeholder="What matters most today?"><label for=reflection id=prompt></label><textarea id=reflection name=reflection maxlength=15000 placeholder="Write your thoughts…"></textarea><button class=primary>Save journal</button></form></article>
+<article id=upload><h2>Memory gallery</h2><a href="memories.html">Add or browse memories ↗</a><div id=featureLinks><a href="creative.html">Creative studio</a><a href="social.html">Orbit Social</a><a href="trends.html">Trend studio</a><a href="movement.html">Yoga & kitchen</a><a href="gym.html">Gym week</a><a href="day.html#aalam">Aalam</a></div></article></aside></div>
+<div class=gallery id=gallery></div><details><summary>Where is my day saved?</summary><p>This is a sample routine. Ticks, journal entries and memories stay in this browser. Other people using this browser profile can see them. Clearing site data erases them. Keep separate copies of anything important.</p></details></main><div role=status id=notice></div>
+<script>
+const $=id=>document.getElementById(id), themes={'Noir':'111210 1b1c19 f7f2e7 e0c18b 34352f dcece0 f2ce92 285c51','Evergreen':'f4f6f1 ffffff 193c34 236957 dfe7df dcece0 f2ce92 285c51','Dusk':'171925 242638 f3edff cab6ff 393c54 e3daf8 f2b4b6 4e416c','Ocean':'edf5fa ffffff 163852 146989 d1e2ed d7eef4 f4d7b1 285579','Terracotta':'faf3eb fffdf8 542e23 a64429 eeddd0 f9e1ca f9ad70 914430','Graphite':'191c1c 252929 f2f4ee c6df89 414745 e0e6d4 d4dba6 3c4b40'}
+for(let t in themes)$('theme').add(new Option(t,t))
+$('theme').value=localStorage.theme||'Noir'
+function paint(){let t=$('theme').value;localStorage.theme=t;themes[t].split(' ').forEach((v,i)=>document.documentElement.style.setProperty('--'+['bg','card','ink','a','line','sky','sun','hill'][i],'#'+v))}
+$('theme').onchange=paint;paint()
+let db,page=({'1':1,'3':3,'4':4}[new URLSearchParams(location.search).get('room')]||0),dirty=false,busy=false,timer
+const local=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+let day=new URLSearchParams(location.search).get("day");if(!day||!/^\d{4}-\d{2}-\d{2}$/.test(day)||isNaN(Date.parse(day)))day=local(new Date())
+const date=(n=0)=>{let d=new Date(day+'T12:00');d.setDate(d.getDate()+n);return d}
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function say(s){$('notice').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('notice').textContent='',6000)}
+function discard(){return !dirty||confirm('Discard unsaved journal edits?')}
+function choose(v){if(v&&!busy&&discard()){day=v;dirty=false;render()}$('day').value=day}
+function shift(n){choose(local(date(n)))}
+$('day').onchange=e=>choose(e.target.value)
+$('journal').oninput=()=>dirty=true
+window.onbeforeunload=e=>{if(dirty||busy||draft()){e.preventDefault();e.returnValue=true}}
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>go(i))
+const schedule=[["1", "05:00", "Water and quiet time", "Awareness"], ["2", "05:30", "Meditation and breathing", "Healing"], ["3", "06:00", "Exercise and mobility", "Fitness"], ["4", "07:00", "Shower and grooming", "Self-care"], ["5", "07:30", "Breakfast and planning", "Preparation"], ["6", "08:00", "Focused study", "Learning"], ["7", "09:30", "Walk and observe", "Observation"], ["8", "10:00", "Classes, lab or deep study", "Pursuit"], ["9", "12:00", "Research opportunities", "Sourcing"], ["10", "12:30", "Lunch with friends", "Connection"], ["11", "13:30", "Rest", "Recovery"], ["12", "14:00", "Work on a project", "Creation"], ["13", "15:30", "Refreshments", "Recovery"], ["14", "16:00", "Plan tomorrow\u2019s priorities", "Opportunity"], ["15", "17:00", "Outdoor sports", "Vitality"], ["16", "18:00", "Communication and networking", "Leadership"], ["17", "18:30", "Psychology, history or philosophy", "Understanding"], ["18", "19:15", "Dinner and relationships", "Connection"], ["19", "20:00", "Journal and review motives", "Reflection"], ["20", "20:30", "Screens off and relaxation", "Self-control"], ["21", "21:00", "Sleep until 05:00", "Restoration"]]
+let gallery,urls=[]
+function connect(){
+ return new Promise((resolve,reject)=>{
+ const req=indexedDB.open('OrbitAtelier.Room2',1)
+ req.onupgradeneeded=()=>req.result.createObjectStore('moments',{keyPath:'id'})
+ req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)
+ })
+}
+function moments(record){
+ return new Promise((resolve,reject)=>{
+ const tx=gallery.transaction('moments',record?'readwrite':'readonly'),store=tx.objectStore('moments')
+ if(record)store.put(record)
+ const req=store.getAll()
+ tx.oncomplete=()=>resolve(req.result);tx.onabort=()=>reject(tx.error)
+ })
+}
+async function refresh(action='',form,key){
+ if(busy||(!action&&!discard()))return
+ busy=true
+ $('failure').textContent=''
+ try{
+ const state=JSON.parse(localStorage.getItem('orbit.myday.v1')||'{"done":[],"journal":[]}')
+ let rec
+ if(action==='moment'){
+  key=$('key').value
+  const file=$('visual').files[0]||null,note=$('note').value.trim()
+  if(!file&&!note)throw Error('Add a note, photograph or film first.')
+  if(file&&(file.size>100000000||!['image/png','image/jpeg','image/webp','video/mp4','video/webm','video/quicktime'].includes(file.type)))throw Error('Choose a supported photo or video under 100 MB.')
+  rec={id:crypto.randomUUID(),task:key,title:schedule.find(r=>r[0]===key)[2],date:day,created:Date.now(),note,file,fav:false}
+ }
+ if(action==='toggle'||(rec&&$('complete').checked)){
+  const done=state.done.some(r=>r[0]===day&&r[1]===key)
+  if(done&&action==='toggle')state.done=state.done.filter(r=>r[0]!==day||r[1]!==key)
+  if(!done)state.done.push([day,key])
+ }
+ if(action==='journal'){
+  state.journal=state.journal.filter(x=>x[0]!==day)
+  state.journal.push([day,$('priority').value,$('reflection').value])
+ }
+ gallery=gallery||await connect()
+ const all=await moments(rec)
+ if(action)localStorage.setItem('orbit.myday.v1',JSON.stringify(state))
+ urls.forEach(u=>URL.revokeObjectURL(u));urls=[]
+ const log=all.filter(m=>m.task).map(m=>{
+ let src=''
+ if(m.file){let u=URL.createObjectURL(m.file);urls.push(u);src=u+(m.file.type.startsWith('image/')?'#.jpg':'')}
+ return [m.date,m.task,m.title,new Date(m.created).toLocaleString(),m.note,src]
+ })
+ db={...state,routine:schedule,total:all.length,available:true,moments:log}
+ if(action==='journal'||!action)dirty=false
+ if(rec){$('sheet').close();form.reset()}
+ render();if(action)say('Saved on this device')
+ }catch(e){
+ if(!db){db={routine:schedule,total:0,available:false,done:[],moments:[],journal:[]};render()}
+ $('failure').textContent=e.message;say(e.message)
+ }finally{busy=false}
+}
+for(let id of ['journal','moment'])$(id).onsubmit=e=>{e.preventDefault();refresh(id,e.target)}
+
+const ideas=[
+['Before reaching for your phone, drink water and notice how you woke up.','What do you need this morning?'],
+['Sit comfortably. Follow a few natural breaths and let your attention return when it wanders.','What feeling can you make room for?'],
+['Choose a walk, strength practice or gentle movement that fits your energy.','How did your body feel afterwards?'],
+['Wash, get dressed and leave your space ready for the next part of your day.','What helped you feel ready?'],
+['Eat without rushing. Choose one outcome worth protecting time for.','What will you finish first?'],
+['Solve one chemical engineering problem before opening the solution. Check your units.','Which step can you now explain?'],
+['Take a short walk. Notice one sound, one colour and one change in your surroundings.','What had you been overlooking?'],
+['Enter class or the lab with a question. Write down one result in your own words.','What surprised you or remains unclear?'],
+['Find one credible opportunity. Check what it requires and take one small step.','Which lead deserves a follow-up?'],
+['Put away your phone for part of lunch. Ask someone about their day and listen.','What did you learn by listening?'],
+['Give yourself permission to pause. Sit quietly or lie down away from the screen.','What would make the afternoon easier?'],
+['Choose one small project change. Run it and keep a screenshot or a short demo.','What works now that did not work before?'],
+['Step away from the desk. Have a drink or snack and check your energy.','What needs to change for the next hour?'],
+['Identify a real problem someone faces. Sketch one useful service or test an idea.','What evidence would make this worth pursuing?'],
+['Go outside. Pick a game or walk that feels enjoyable today.','Which moment would you like to remember?'],
+['Reach out to one person with a sincere question or a useful offer.','What did you contribute to the conversation?'],
+['Read a short passage. Compare its main idea with something you experienced.','Where do you disagree with the author?'],
+['Share a meal or call someone you care about. Give them your full attention.','What made you feel connected?'],
+['Recall one decision. Separate what happened from what you assumed and name your motive.','What would you choose again?'],
+['Put your phone away and prepare one thing for tomorrow. Leave the rest for morning.','What distraction can you let go of?'],
+['Settle in for sleep. You can log this tomorrow when you wake up.','How rested did you feel on waking?']]
+const defaults=dbPlaceholder()
+function dbPlaceholder(){return 'Water and quiet time|Meditation and breathing|Exercise and mobility|Shower and grooming|Breakfast and planning|Chemical engineering study|Walk and observe|Classes, lab or deep study|Research opportunities|Lunch with friends|Rest|AI and engineering projects|Refreshments|Business development|Outdoor sports|Communication and networking|Psychology, history or philosophy|Dinner and relationships|Journal and review motives|Screens off and relaxation|Sleep until 05:00'.split('|')}
+function idea(i){let r=db.routine[i];return defaults[r[0]-1]===r[2]?ideas[r[0]-1]:['Choose one action that serves your intention of '+r[3]+'. Give it your attention for a few minutes.','What did you notice or learn?']}
+function entries(i){return db.moments.filter(r=>r[0]===day&&r[1]===db.routine[i][0])}
+function showEntry([d,k,a,t,n,f]){
+ let src=f||''
+ return '<div class=entry><small>'+esc(d)+' · Saved '+esc(t.replace('T',' '))+'</small><p><b>'+esc(a)+'</b></p><p>'+esc(n)+'</p>'+(f?(/\.(jpg|jpeg|webp|png)$/i.test(f)?'<img loading=lazy alt="Saved moment" src="'+src+'">':'<video controls preload="metadata" src="'+src+'"></video>'):'')+'</div>'
+}
+function draft(){return $('sheet').open&&($('note').value.length||$('visual').files.length)}
+function closeEntry(){if(!busy&&(!draft()||confirm('Discard this unsaved moment?')))$('sheet').close()}
+$('sheet').oncancel=e=>{e.preventDefault();closeEntry()}
+$('sheet').onclose=()=>{$('history').innerHTML=''}
+function openEntry(i){
+ let [k,t,a,p]=db.routine[i]
+ $('moment').reset();$('key').value=k;$('when').textContent=day+' · '+t+' · '+p
+ $('guidePic').src=img(pics[Number(k)-1]||'mountain');$('activity').textContent=a;$('guide').textContent=idea(i)[0];$('question').textContent=idea(i)[1]
+ $('history').innerHTML=entries(i).reverse().map(showEntry).join('')
+ $('failure').textContent='';$('complete').disabled=db.done.some(r=>r[0]===day&&r[1]===k)
+ $('complete').checked=$('complete').disabled
+ $('sheet').showModal();$('sheet').scrollTop=0
+}
+function present(){
+ if(!db)return
+ let now=new Date(),today=day===local(now),m=now.getHours()*60+now.getMinutes()
+ let i=db.routine.findLastIndex(r=>{let [h,b]=r[1].split(':');return +h*60+Number(b)<=m})
+ $('now').hidden=page!==0
+ document.querySelectorAll('.activity').forEach((el,j)=>el.classList.toggle('current',today&&i===j))
+ $('now').innerHTML=!today?'<small>SELECTED DAY</small><p>Open + Log beside any activity to record a moment. Check the circle to mark it complete.</p>':i<0?'<small>QUIET HOURS</small><p>Your first planned activity starts at '+esc(db.routine[0][1])+'.</p>':'<small>PLANNED NOW · '+now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' · '+esc(db.routine[i][3])+'</small><h2>'+esc(db.routine[i][2])+'</h2><p>'+esc(idea(i)[0])+'</p><button class=primary onclick="openEntry('+i+')">Record this moment</button>'
+}
+setInterval(present,30000)
+
+const classes=[["Warm-up", "Mobility", "stretch", "3216857466001", "https://www.nhs.uk/live-well/exercise/strength-and-resistance/body-blast-warm-up/", "5 min"], ["Abdominal strength", "Strength", "lift", "3214892580001", "https://www.nhs.uk/live-well/exercise/strength-and-resistance/body-blast-abs/", "10 min"], ["Vinyasa flow", "Yoga", "yoga", "3216857453001", "https://www.nhs.uk/live-well/exercise/pilates-and-yoga/yoga-with-lj/", "50 min"], ["Wake-up workout", "Cardio", "run", "3216965234001", "https://www.nhs.uk/live-well/exercise/aerobic-exercises/wake-up-workout/", "45 min"], ["Pilates foundations", "Pilates", "pilates", "3217638928001", "https://www.nhs.uk/live-well/exercise/pilates-and-yoga/pilates-for-beginners/", "45 min"], ["Upper arms", "Strength", "boxing", "3215023279001", "https://www.nhs.uk/live-well/exercise/strength-and-resistance/body-blast-arms/", "10 min"], ["Beginner aerobics", "Cardio", "stretch", "3216184965001", "https://www.nhs.uk/live-well/exercise/aerobic-exercises/aerobics-for-beginners/", "45 min"], ["Leg strength", "Strength", "train", "3215023246001", "https://www.nhs.uk/live-well/exercise/strength-and-resistance/body-blast-legs/", "10 min"], ["La Bomba", "Dance", "dance", "3217811681001", "https://www.nhs.uk/live-well/exercise/aerobic-exercises/dance-la-bomba/", "45 min"], ["Cool down", "Mobility", "ocean", "3218283908001", "https://www.nhs.uk/live-well/exercise/strength-and-resistance/body-blast-cool-down/", "10 min"], ["Glutes", "Strength", "gym", "3215081507001", "https://www.nhs.uk/live-well/exercise/strength-and-resistance/body-blast-bums/", "10 min"], ["Waist workout", "Strength", "lift", "3215023224001", "https://www.nhs.uk/live-well/exercise/strength-and-resistance/body-blast-waist/", "10 min"], ["Beginner belly dance", "Dance", "dance", "3215265745001", "https://www.nhs.uk/live-well/exercise/aerobic-exercises/belly-dancing-for-beginners/", "45 min"], ["Bedtime meditation", "Recovery", "night", "3216334395001", "https://www.nhs.uk/live-well/exercise/pilates-and-yoga/bedtime-meditation/", "35 min"], ["Pyjama Pilates", "Pilates", "bed", "3217191353001", "https://www.nhs.uk/live-well/exercise/pilates-and-yoga/pyjama-pilates/", "45 min"], ["Chair-based Pilates", "Pilates", "pilates", "5031983270001", "https://www.nhs.uk/live-well/exercise/pilates-and-yoga/chair-based-pilates-exercise-video/", "Class"], ["Pre- and postnatal yoga", "Specialist", "yoga", "3217391789001", "https://www.nhs.uk/live-well/exercise/pilates-and-yoga/prenatal-and-postnatal-exercise/", "45 min"], ["Arthritis Pilates", "Specialist", "ocean", "5031983299001", "https://www.nhs.uk/live-well/exercise/pilates-and-yoga/arthritis-pilates-exercise-video/", "Class"], ["Knee problems Pilates", "Specialist", "pilates", "5032012248001", "https://www.nhs.uk/live-well/exercise/pilates-and-yoga/knee-problems-pilates-exercise-video/", "Class"], ["Back pain Pilates", "Specialist", "forest", "5032007978001", "https://www.nhs.uk/live-well/exercise/pilates-and-yoga/chronic-back-pain-pilates-exercise-video/", "Class"], ["Scoliosis Pilates", "Specialist", "mountain", "5032012300001", "https://www.nhs.uk/live-well/exercise/pilates-and-yoga/scoliosis-pilates-exercise-video/", "Class"], ["Osteoporosis Pilates", "Specialist", "water", "5032012280001", "https://www.nhs.uk/live-well/exercise/pilates-and-yoga/osteoporosis-pilates-exercise-video/", "Class"], ["Warm-up", "Technique", "stretch", "1763945815001", "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/#1763945815001", "Demo"], ["Posture", "Technique", "yoga", "1763467654001", "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/#1763467654001", "Demo"], ["Standing press-up", "Technique", "boxing", "1763919379001", "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/#1763919379001", "Demo"], ["Thigh stretch", "Technique", "pilates", "1763945841001", "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/#1763945841001", "Demo"], ["Squat", "Technique", "lift", "1763919389001", "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/#1763919389001", "Demo"], ["Calf stretch", "Technique", "run", "1763467667001", "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/#1763467667001", "Demo"], ["Chest stretch", "Technique", "swim", "1763467661001", "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/#1763467661001", "Demo"], ["Upper back stretch", "Technique", "gym", "1763945821001", "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/#1763945821001", "Demo"], ["Tricep stretch", "Technique", "train", "1763945833001", "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/#1763945833001", "Demo"], ["Sit to stand", "Technique", "stretch", "1763916272001", "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/#1763916272001", "Demo"], ["Wide squat", "Technique", "yoga", "1763919441001", "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/#1763919441001", "Demo"], ["Pull-up", "Technique", "boxing", "1763919425001", "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/#1763919425001", "Demo"], ["Bench dip", "Technique", "pilates", "1763916229001", "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/#1763916229001", "Demo"], ["Wide pull-up", "Technique", "lift", "1763940675001", "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/#1763940675001", "Demo"], ["Sit to stand with calf raise", "Technique", "run", "1763919414001", "https://www.nhs.uk/live-well/exercise/strength-and-flex-exercise-plan-how-to-videos/#1763919414001", "Demo"]];
+const pics='ocean yoga lift bed meal book forest desk mountain friends water train coffee journal run friends book meal journal ocean night'.split(' ')
+const img=n=>'./'+n+'.jpg'
+let slide=0,filter='All'
+function go(n){if(n===2){location.href='memories.html';return}page=n;slide=0;history.replaceState(null,'',n?'?room='+n:location.pathname);render();window.scrollTo(0,0)}
+function cover(){
+ const scenes=[['mountain','Your day, Lalit.','Your routine, reflections and memories in one place.','View my day ↓',-1],['lift','In motion.','37 guided workouts and technique videos from the NHS.','Explore the studio ↗',3],['yoga','A quieter hour.','Take a moment to reflect on the day.','Open journal ↗',1],['journal','Field notes.','A place for the details you want to remember.','Write an entry ↓',-1],['friends','Life, collected.','Your photographs, films and written moments.','Browse memories ↓',-1],['train','The studio.','Strength, movement and recovery. Choose a class or explore a single exercise.','Find a class ↓',-1],['run','Beyond limits.','Four moments in athletics history, measured in seconds and metres.','Explore records ↓',-1]]
+ let [photo,title,caption,label,dest]=scenes[page?2+page:slide]
+ $('hero').style.setProperty('--cover','url('+img(photo)+')')
+ $('heading').textContent=title;$('mission').textContent=caption
+ $('cta').textContent=label;$('cta').onclick=()=>dest<0?$(page>=3?'studio':'agenda').scrollIntoView({behavior:'smooth'}):go(dest)
+ $('dots').innerHTML=page?'':[0,1,2].map(i=>'<button aria-label="Feature '+(i+1)+'" class="'+(i===slide?'lit':'')+'" onclick="slide='+i+';cover()">0'+(i+1)+'</button>').join('')
+}
+function tile(pic,kicker,title,action,icon='↗︎'){
+ return '<button class="photo" onclick="'+action+'"><img loading="lazy" alt="" src="'+img(pic)+'"><em>'+icon+'</em><small>'+kicker+'</small><strong>'+title+'</strong></button>'
+}
+const marks=[['Men’s 100 m','9.58 s','Usain Bolt','Berlin · 16 August 2009','14201847'],['Men’s 200 m','19.19 s','Usain Bolt','Berlin · 20 August 2009','14201847'],['Men’s long jump','8.95 m','Mike Powell','Tokyo · 30 August 1991','14248761'],['Women’s high jump','2.10 m','Yaroslava Mahuchikh','Paris · 7 July 2024','14739628']]
+function decorate(){
+ cover()
+ $('features').hidden=page!==0
+ $('features').innerHTML=tile('train','01 / Fitness','Training studio','go(3)')+tile('run','02 / Athletics','World records','go(4)')+tile('friends','03 / Personal','Memory gallery','go(2)')
+ document.querySelectorAll('.tools,#layout,#gallery,details').forEach(x=>x.hidden=page>=3)
+ $('studio').hidden=page<3
+ if(page===4)$('studio').innerHTML='<h2>World record archive</h2><p>Each result links to the athlete’s World Athletics profile.</p><div class=records>'+marks.map(([event,result,athlete,place,id])=>'<a rel="noopener" target="_blank" href="https://worldathletics.org/athletes/-/'+id+'"><small>'+event+' ↗</small><strong>'+result+'</strong><b>'+athlete+'</b><p>'+place+'</p></a>').join('')+'</div><button class=primary onclick="go(3)">Browse training videos</button>'
+ if(page===3){
+ $('studio').innerHTML='<div class=row><h2>Class library</h2><input type=search placeholder="Search 37 videos" aria-label="Search classes" id=find oninput="catalog()"></div><div id=chips class=chips></div><p class=sub id=total></p><div class=shelf id=tiles></div>'
+ catalog()
+ }
+}
+function catalog(){
+ let cats=['All',...new Set(classes.map(c=>c[1]))]
+ $('chips').innerHTML=cats.map((c,i)=>'<button class="'+(filter===c?'primary':'')+'" data-cat="'+c+'" onclick="filter=this.dataset.cat;catalog()">'+c+'</button>').join('')
+ let q=$('find').value.toLowerCase().trim()
+ let cards=classes.map(([name,cat,pic,id,url,time],i)=>(filter==='All'||cat===filter)&&(name+' '+cat+' '+time).toLowerCase().includes(q)?tile(pic,cat+' · '+time,name,'watch('+i+')','▷'):'').filter(Boolean)
+ $('tiles').innerHTML=cards.join('')||'No matches. Try another search or select All.'
+ $('total').textContent=cards.length+' videos · NHS Fitness Studio and Strength & Flex · Online playback · Illustrative photography'
+}
+function watch(i){
+ let [name,cat,pic,id,url,time]=classes[i]
+ $('videoName').textContent=name
+ $('source').href=url
+ $('screen').innerHTML='<iframe title="NHS exercise video" allowfullscreen allow="fullscreen; picture-in-picture" src="https://players.brightcove.net/79855382001/EkC1XU82e_default/index.html?videoId='+id+'"></iframe>'
+ $('player').showModal()
+ $('saveClass').onclick=()=>{
+ let j=db.routine.findIndex(r=>r[0]==='3')
+ $('player').close()
+ if(j<0){go(0);say('Pick an activity to log this session.');return}
+ openEntry(j);$('note').value=name+' · NHS\n'+url+'\n'
+ }
+}
+$('player').onclose=()=>{$('screen').innerHTML=''}
+
+function render(){
+ if(!db)return
+ $('day').value=day
+ $('status').textContent='●  '+db.total+' memories   ·   '+(db.available?'This browser only':'Preview · storage unavailable')
+ document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',page===i))
+ $('stamp').textContent=date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).toUpperCase()
+
+ $('stamp').textContent+='   /   '+['Healing & habits','Identity & discipline','Physical fitness','Academic excellence','Emotional awareness','AI & engineering','Financial skills','Communication','Observation','Entrepreneurship','Creativity','Reflection & renewal'][date().getMonth()]
+ let start=-(date().getDay()+6)%7, days=Array.from({length:7},(_,i)=>date(start+i)), names='Mon Tue Wed Thu Fri Sat Sun'.split(' ')
+ $('week').innerHTML=days.map((d,i)=>'<button class="'+(local(d)===day?'active':'')+'" onclick="choose(\''+local(d)+'\')">'+names[i]+'<b>'+d.getDate()+'</b></button>').join('')
+ let marks=new Set(db.done.filter(r=>r[0]===day).map(r=>r[1])),total=db.routine.length
+ let n=db.routine.filter(r=>marks.has(r[0])).length
+ $('count').textContent=n+' / '+total+' complete'
+ $('list').innerHTML=db.routine.map(([k,t,a,p],i)=>'<button aria-pressed="'+marks.has(k)+'" class="task '+(marks.has(k)?'done':'')+'" onclick="refresh(\'toggle\',null,db.routine['+i+'][0])"><i>'+(marks.has(k)?'✓':'')+'</i><time>'+esc(t.slice(0,5))+'</time><span>'+esc(a)+'</span><small>'+esc(p)+'</small></button>').join('')
+ $("journey").href="day.html#paths"
+ $('prompt').textContent=['What will you change next week?','What helped you heal?','Which opportunity did you pursue?','What did you observe?','Which temptation distracted you?','What motivated your decisions?','How did you use your time?'][date().getDay()]
+ if(!dirty){let r=db.journal.find(r=>r[0]===day);$('priority').value=r?.[1]||'';$('reflection').value=r?.[2]||''}
+ $("plan").hidden=page!==0
+ $('notes').hidden=page===2;$('upload').hidden=page===1
+ $('layout').style.display=page?'block':''
+
+ document.querySelectorAll('.task').forEach((btn,i)=>{
+ btn.insertAdjacentHTML('afterbegin','<img class=thumb loading=lazy alt="" src="'+img(pics[Number(db.routine[i][0])-1]||'mountain')+'">')
+ let wrap=document.createElement('div');wrap.className='activity';btn.replaceWith(wrap);wrap.append(btn)
+ let rec=document.createElement('button');rec.className='record';let n=entries(i).length;rec.textContent=n?'Log · '+n:'+ Log';rec.onclick=()=>openEntry(i);wrap.append(rec)
+ })
+ present();decorate()
+
+
+ $('gallery').innerHTML=page===1?db.journal.slice().sort((a,b)=>b[0].localeCompare(a[0])).map(([d,p,r])=>'<article><button onclick="choose(this.textContent)">'+esc(d)+'</button><p><b>'+esc(p)+'</b></p><p style="white-space:pre-wrap">'+esc(r)+'</p></article>').join(''):''
+}
+refresh()
+</script></html>
